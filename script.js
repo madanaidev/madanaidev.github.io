@@ -1,5 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let early = null;
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch') early = [e.clientX, e.clientY]; }, { passive: true });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#year').textContent = new Date().getFullYear();
 addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 600));
@@ -215,6 +217,7 @@ input.addEventListener('keydown', e => {
 // the mouth smiles and talks. Coordinates are on a 132-unit grid over the photo.
 (async () => {
   const host = $('#face'), cv = $('#face-canvas'), bubble = $('#bubble');
+  performance.mark('face0');
   const gl = !calm && window.PORTRAIT && cv.getContext('webgl', { antialias: true });
   const stop = () => cv.remove();
   if (!gl) return stop();
@@ -239,8 +242,9 @@ input.addEventListener('keydown', e => {
     if (st8[n] === 1) { const e = inner(x, y) || l < 150 ? 255 : 150; for (let q = 0; q < 3; q++) spr.data[k + q] = P[k + q]; spr.data[k + 3] = e; }
   }
   sg.putImageData(spr, 0, 0);
-  for (let it = 0; it < 520; it++) for (let j = 1; j < fh - 1; j++) for (let i = 1; i < fw - 1; i++) {
-    const n = j * fw + i; if (st8[n] !== 1) continue;
+  const todo = []; for (let j = 1; j < fh - 1; j++) for (let i = 1; i < fw - 1; i++) if (st8[j * fw + i] === 1) todo.push(j * fw + i);
+  for (let it = 0; it < 260; it++) for (let z = 0; z < todo.length; z++) {
+    const n = todo[it % 2 ? todo.length - 1 - z : z];
     for (let q = 0; q < 3; q++) { let t = 0, w = 0; if (st8[n - 1]) { t += fill[(n - 1) * 3 + q]; w++; } if (st8[n + 1]) { t += fill[(n + 1) * 3 + q]; w++; } if (st8[n - fw]) { t += fill[(n - fw) * 3 + q]; w++; } if (st8[n + fw]) { t += fill[(n + fw) * 3 + q]; w++; } if (w) fill[n * 3 + q] = t / w; }
   }
   const y0 = j => (j + Y0) / u;
@@ -347,27 +351,28 @@ input.addEventListener('keydown', e => {
 
   // Behaviour
   const S = { lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
-  let hover = false, awakeUntil = 0, wink = -9e9, talkUntil = 0, nextBlink = 0, blinkAt = -9e9, nextShow = 0, li = -1, mx = null, my = null, visible = true, sayT, last = 0;
+  let hover = false, awakeUntil = 0, wink = -9e9, talkUntil = 0, nextBlink = 0, blinkAt = -9e9, nextShow = 0, li = -1, mx = early && early[0], my = early && early[1], visible = true, sayT, last = 0;
   const lines = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
   const say = () => { li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); };
-  host.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; if (!hover) { hover = true; say(); } });
-  host.addEventListener('pointerleave', () => { hover = false; awakeUntil = performance.now() + 900; });
   host.addEventListener('click', () => { const t = performance.now(); awakeUntil = t + 4500; wink = t; say(); });
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mx = e.clientX; my = e.clientY; } }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { mx = null; });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
-  nextShow = performance.now() + 1600;
+  nextShow = performance.now() + 1600; performance.measure('face-init', 'face0');
   const clamp = v => Math.max(-1, Math.min(1, v));
   const draw = t => {
     requestAnimationFrame(draw);
     if (!visible) { last = t; return; }
-    const dt = Math.min(0.05, (t - last) / 1000) || 0.016; last = t;
+    const dt = Math.min(0.25, (t - last) / 1000) || 0.016; last = t;
     // On its own, the face looks up and speaks every few seconds
     if (t > nextShow) { nextShow = t + 13000; if (!hover) { awakeUntil = t + 5200; say(); } }
+    // Hover is read from the pointer position each frame, so it works even if the pointer was already there
+    const hb = host.getBoundingClientRect(), over = mx !== null && Math.hypot(mx - hb.left - hb.width / 2, my - hb.top - hb.height / 2) < hb.width / 2;
+    if (over && !hover) { hover = true; say(); } else if (!over && hover) { hover = false; awakeUntil = Math.max(awakeUntil, t + 900); }
     const awake = hover || t < awakeUntil, e = k => 1 - Math.exp(-dt * k);
     const b = host.getBoundingClientRect(), idle = mx === null;
     const gx = idle ? Math.sin(t / 1300) * 0.6 : clamp((mx - b.left - b.width / 2) / (b.width * 0.75)), gy = idle ? Math.sin(t / 1900) * 0.35 : clamp((my - b.top - b.height * 0.42) / (b.height * 0.75));
-    S.v += ((awake ? 1 : 0) - S.lift) * 130 * dt - S.v * 13 * dt; S.lift += S.v * dt;
+    for (let q = 0, n = Math.ceil(dt / 0.016), h = dt / n; q < n; q++) { S.v += ((awake ? 1 : 0) - S.lift) * 130 * h - S.v * 13 * h; S.lift += S.v * h; }
     S.gx += (gx - S.gx) * e(11); S.gy += (gy - S.gy) * e(11);
     const sway = Math.sin(t / 1700) * 0.16, talking = t < talkUntil, wk = t - wink < 600;
     S.rx += (clamp(gx * 0.95 + sway) - S.rx) * e(4); S.ry += (clamp(gy * 0.8 + Math.sin(t / 2300) * 0.12 + (talking ? Math.sin(t / 130) * 0.1 : 0)) - S.ry) * e(4);
