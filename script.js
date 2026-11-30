@@ -169,12 +169,12 @@ input.addEventListener('keydown', e => {
   });
   const links = [];
   sphere.forEach((a, i) => [8, 13, 21].forEach(k => { const b = sphere[i + k]; if (b && Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) <= 0.34) links.push([i, i + k]); }));
-  const rain = $('#rain'), rg = rain.getContext('2d');
+  const rain = $('#rain'), rg = rain.getContext('2d', { willReadFrequently: true });
   let W = 0, mx = 0, my = 0, tx = 0, ty = 0, visible = true, drops = [], lastRain = 0, lastT = -99;
   const size = () => {
     W = box.clientWidth; const d = Math.min(1.5, devicePixelRatio || 1);
     cv.width = cv.height = W * d; g.setTransform(d, 0, 0, d, 0, 0);
-    rain.width = rain.height = W; drops = Array.from({ length: Math.ceil(W / 14) }, () => Math.random() * W / 14);
+    rain.width = rain.height = W / 2; drops = Array.from({ length: Math.ceil(W / 20) }, () => Math.random() * W / 14);
   };
   size(); addEventListener('resize', size);
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
@@ -214,9 +214,9 @@ input.addEventListener('keydown', e => {
       el.style.zIndex = z > 0 ? 8 : 2;
       el.style.opacity = 0.72 + 0.28 * (z + 1) / 2;
     });
-    if (t - lastRain > 110) {
-      lastRain = t; rg.fillStyle = 'rgba(5,6,15,.1)'; rg.fillRect(0, 0, W, W); rg.font = '13px monospace';
-      drops.forEach((y, i) => { rg.fillStyle = i % 4 ? '#6366f1' : '#22d3ee'; rg.fillText(Math.random() > 0.5 ? '1' : '0', i * 14, y * 14); drops[i] = y * 14 > W && Math.random() > 0.97 ? 0 : y + 1; });
+    if (t - lastRain > 170) {
+      lastRain = t; rg.fillStyle = 'rgba(5,6,15,.1)'; rg.fillRect(0, 0, W, W); rg.font = '7px monospace';
+      drops.forEach((y, i) => { rg.fillStyle = i % 4 ? '#6366f1' : '#22d3ee'; rg.fillText(Math.random() > 0.5 ? '1' : '0', i * 10, y * 7); drops[i] = y * 14 > W && Math.random() > 0.97 ? 0 : y + 1; });
     }
   };
   requestAnimationFrame(frame);
