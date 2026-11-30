@@ -13,62 +13,33 @@
 <meta property="og:image" content="https://madanaidev.github.io/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Madan Kumawat","jobTitle":"Senior iOS and Full-Stack Developer","email":"mailto:swtumadan@gmail.com","telephone":"+917737333527","address":{"@type":"PostalAddress","addressLocality":"Jaipur","addressRegion":"Rajasthan","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/madankumawat/","https://github.com/madanaidev","https://www.credly.com/users/madan-kumawat.70b43c5f"],"worksFor":{"@type":"Organization","name":"Matellio Inc"},"knowsAbout":["Swift","SwiftUI","Flutter","React Native","Python","FastAPI","Model Context Protocol","RAG"]}
 </script>
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand grad" href="#top">Madan Kumawat.ai</a>
-    <button class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main">
-      <a href="#adlc">Agents</a>
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#awards">Awards</a>
-      <a href="#badges">Badges</a>
-      <a href="#experience">Experience</a>
-      <a class="term-link" href="#terminal">Terminal</a>
-    </nav>
-    <a class="btn primary small" href="#contact">Get in touch</a>
-  </div>
+<header class="island" id="island">
+  <a class="who" href="#top"><img src="img/madan.jpg" alt="" width="40" height="40"><span id="island-text">Madan Kumawat</span></a>
+  <button type="button" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#adlc">Agents</a><a href="#work">Apps</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a class="cta" href="#contact">Contact</a></nav>
 </header>
-
 <main id="main">
-
-<section class="hero wrap" id="top">
-  <div class="hero-text">
-    <p class="pill"><i></i>AI agents and mobile engineering</p>
-    <h1>Building <span class="grad shimmer">autonomous AI workflows</span> and mobile apps</h1>
+<section class="hero wrap" id="top" data-shape="portrait">
+  <div class="htext">
     <p class="typed" aria-hidden="true"><span id="typed">Multi-agent systems</span><b></b></p>
+    <h1>I build <span class="grad">AI agents</span> that ship software.</h1>
     <p class="lead">I’m Madan Kumawat, a senior iOS and full-stack developer and technical lead in Jaipur, India. I have 10+ years in production engineering, and today I build multi-agent systems that take software from requirements to tested code.</p>
-    <div class="actions">
-      <a class="btn white" href="#adlc">Watch the agents work</a>
-      <a class="btn" href="Madan_Kumawat_Resume.pdf" download>Download resume (PDF)</a>
-    </div>
+    <div class="actions"><a class="btn fill" href="#adlc">Watch the agents work</a><a class="btn" href="Madan_Kumawat_Resume.pdf" download>Download resume (PDF)</a></div>
+    <ul class="stats"><li><b>10+</b>years</li><li><b>25</b>projects</li><li><b>12</b>Credly badges</li><li><b>5</b>company awards</li></ul>
   </div>
-  <div class="orbit" id="orbit">
-    <canvas id="orbit-canvas" aria-hidden="true"></canvas>
-    <div class="portrait"><img src="img/madan.jpg" width="460" height="460" alt="Madan Kumawat"></div>
-    <ul class="sats"><li>Architect</li><li>Coder</li><li>Reviewer</li><li>QA</li><li>MCP</li><li>RAG</li><li>Swift</li><li>FastAPI</li></ul>
-  </div>
-  <ul class="stats">
-    <li><b data-count="10">10</b><b>+</b><span>Years of engineering</span></li>
-    <li><b data-count="25">25</b><span>Projects</span></li>
-    <li><b data-count="12">12</b><span>Credly badges</span></li>
-    <li><b data-count="5">5</b><span>Company awards</span></li>
-  </ul>
 </section>
 
-<section class="wrap" id="adlc">
-  <h2 class="sec">From requirements to tested code</h2>
+<section class="wrap" id="adlc" data-shape="vee">
+  <h2>From requirements to tested code</h2>
   <p class="intro">The agentic development life cycle (ADLC) I built for HART.</p>
   <div class="sim">
     <div class="vee">
@@ -80,56 +51,29 @@
   </div>
 </section>
 
-<section class="wrap" id="work">
-  <h2 class="sec">Selected work</h2>
-  <div class="cases">
-
-  <article class="case wide feature">
-    <div class="case-head"><h3>HART</h3><p class="meta">Multi-agent ADLC. Sole developer of the orchestration.</p><p class="award">AI Innovation Excellence Team award, Matellio, Q1 2026-27</p></div>
-    <div class="case-body">
-      <p>HART takes a project from requirements to tested code. I designed and built the multi-agent orchestration on my own. Agents review and analyse requirements, create Jira tickets, open a branch, pick up a ticket and carry it through V-model development with full test cases.</p>
-      <p>RAG grounds the agents in real API contracts, documentation and code. MCP gives them access to files, databases and external APIs.</p>
-      <ol class="pipe">
-        <li><b>Architect</b>Schema and API design</li>
-        <li><b>Coder</b>Full-stack code</li>
-        <li><b>Reviewer</b>Static analysis, vulnerabilities</li>
-        <li><b>QA</b>Test cases, mock data</li>
-      </ol>
-      <p class="tags">Multi-agent orchestration, MCP, RAG, Jira, V-model</p>
-    </div>
-  </article>
-
-  <article class="case wide split">
-    <div><div class="case-head"><h3><img class="icon" src="img/tnh-icon.jpg" alt="">TalkndhealAI</h3><p class="meta">AI mobile architect and iOS lead</p></div>
-    <div class="case-body">
-      <p>A spiritual lifestyle app inspired by the Bhagavad Gita, in Hindi and English. People ask the AI about verses, chat one-to-one with an expert, count mala jaap and follow the daily Panchang.</p>
-      <p class="tags">Swift, SwiftUI, NLP, real-time chat</p>
-      <p><a href="https://apps.apple.com/in/app/talkndhealai/id6756697690" target="_blank" rel="noopener">View on the App Store (India)</a></p>
-    </div></div>
-    <div class="fan"><div class="phone"><img src="img/tnh3.jpg" loading="lazy" alt="TalkndhealAI mala jaap screen"></div><div class="phone"><img src="img/tnh1.jpg" loading="lazy" alt="TalkndhealAI AI question screen"></div><div class="phone"><img src="img/tnh0.jpg" loading="lazy" alt="TalkndhealAI home screen"></div><div class="phone"><img src="img/tnh2.jpg" loading="lazy" alt="TalkndhealAI mantra list"></div><div class="phone"><img src="img/tnh5.jpg" loading="lazy" alt="TalkndhealAI expert chat"></div></div>
-  </article>
-
-  <article class="case wide">
-    <div class="case-head"><h3>K Setu (के सेतु)</h3><p class="meta">Principal architect and full-stack developer</p></div>
-    <div class="case-body">
-      <p>A community platform for local services and networking. I designed the whole build: FastAPI services, a web admin and a Flutter app, scaffolded with multi-agent workflows.</p>
-      <p>Everything is proven locally first, against seeded user groups and simulated edge-case load, before it moves to staging.</p>
-      <p class="tags">Python, FastAPI, FastAI, Flutter, relational database</p>
-    </div>
-  </article>
-
-  <article class="case wide">
-    <div class="case-head"><h3>Voca voice AI</h3><p class="meta">Systems architect, telecom research lead</p></div>
-    <div class="case-body">
-      <p>A feasibility study for B2B AI calling. I mapped what Android Telecom and iOS CallKit allow, then designed a compliant WebRTC/VoIP pipeline for two-way AI voice.</p>
-      <p>I also benchmarked quantized local models through Llama.cpp on a 24 GB Apple Silicon Mac to study turn-taking latency.</p>
-      <p class="tags">WebRTC, SIP, Twilio, Asterisk, GGUF, Llama.cpp</p>
-  <figure class="routes" aria-labelledby="routes-title">
-    <figcaption>
-      <h4 id="routes-title">Can an AI agent answer a phone call?</h4>
-      <p>One route stops at the operating system, the other goes through.</p>
-    </figcaption>
-    <div class="lanes">
+<section class="wrap" id="work" data-shape="phone">
+  <h2>Apps I’ve built</h2>
+  <p class="intro">Pick an app from the dock.</p>
+  <div class="stage" id="stage">
+    <article class="panel p-hart" id="app-hart">
+      <div class="ptext"><h3>HART</h3><p class="role">Multi-agent ADLC. Sole developer of the orchestration.</p><p class="award">AI Innovation Excellence Team award, Matellio, Q1 2026-27</p><p>Takes a project from requirements to tested code. I designed and built the multi-agent orchestration on my own. RAG grounds the agents in real API contracts, documentation and code. MCP gives them access to files, databases and external APIs.</p><p class="tags">Multi-agent orchestration, MCP, RAG, Jira, V-model</p></div>
+      <div class="pvis"><ol class="agents"><li><b>Architect</b>Schema and API design</li><li><b>Coder</b>Full-stack code</li><li><b>Reviewer</b>Static analysis, vulnerabilities</li><li><b>QA</b>Test cases, mock data</li></ol><div class="core"><span>MCP</span><span>RAG</span></div></div>
+    </article>
+<article class="panel p-setu" id="app-setu">
+      <div class="ptext"><h3>Kumawat Setu <small>के सेतु</small></h3><p class="role">Principal architect and full-stack developer</p><p>A verified community app in English and Hindi: news and events, matrimony with an automatic 4-gotra check, private chat, jobs, scholarships, a family tree and a digital Samaj ID. I designed the whole build, scaffolded with multi-agent workflows.</p><p class="tags">Python, FastAPI, FastAI, Flutter, relational database</p><div class="plinks"><a class="btn sm" href="https://play.google.com/store/apps/details?id=com.kumawatsetu" target="_blank" rel="noopener">View on Google Play</a></div></div>
+      <div class="pvis"><div class="phones "><div class="phone"><img src="img/k1.jpg" alt="Kumawat Setu: community news" width="440" height="782"></div><div class="phone"><img src="img/k0.jpg" alt="Kumawat Setu: home" width="440" height="782"></div><div class="phone"><img src="img/k3.jpg" alt="Kumawat Setu: jobs" width="440" height="782"></div></div></div>
+    </article>
+<article class="panel p-veg" id="app-veg">
+      <div class="ptext"><h3>VegFrooto</h3><p class="role">Full-stack architect</p><p>Fresh fruit and vegetables from local stores. Customers order by 11 PM for next-morning delivery, pay through Razorpay or cash, earn VegCoins and track each order. Riders use the same app.</p><p class="tags">Full-stack web and mobile, cloud APIs, Razorpay</p><div class="plinks"><a class="btn sm" href="https://play.google.com/store/apps/details?id=com.vegfrooto" target="_blank" rel="noopener">View on Google Play</a><a class="btn sm" href="https://vegfrooto.github.io/" target="_blank" rel="noopener">Visit the website</a></div></div>
+      <div class="pvis"><div class="phones "><div class="phone"><img src="img/v2.jpg" alt="VegFrooto: product details" width="440" height="782"></div><div class="phone"><img src="img/v0.jpg" alt="VegFrooto: home" width="440" height="782"></div><div class="phone"><img src="img/v3.jpg" alt="VegFrooto: cart" width="440" height="782"></div></div></div>
+    </article>
+<article class="panel p-talk" id="app-talk">
+      <div class="ptext"><h3>TalkndhealAI</h3><p class="role">AI mobile architect and iOS lead</p><p>A spiritual lifestyle app inspired by the Bhagavad Gita, in Hindi and English. People ask the AI about verses, chat one-to-one with an expert, count mala jaap and follow the daily Panchang.</p><p class="tags">Swift, SwiftUI, NLP, real-time chat</p><div class="plinks"><a class="btn sm" href="https://apps.apple.com/in/app/talkndhealai/id6756697690" target="_blank" rel="noopener">View on the App Store (India)</a></div></div>
+      <div class="pvis"><div class="phones tall"><div class="phone"><img src="img/tnh1.jpg" alt="TalkndhealAI: AI questions" width="440" height="952"></div><div class="phone"><img src="img/tnh0.jpg" alt="TalkndhealAI: home" width="440" height="952"></div><div class="phone"><img src="img/tnh2.jpg" alt="TalkndhealAI: mantra list" width="440" height="952"></div></div></div>
+    </article>
+<article class="panel p-voca" id="app-voca">
+      <div class="ptext"><h3>Voca voice AI</h3><p class="role">Systems architect, telecom research lead</p><p>Can an AI agent answer a phone call? I mapped what Android Telecom and iOS CallKit allow, then designed a compliant WebRTC/VoIP pipeline. I also benchmarked quantized local models through Llama.cpp on a 24 GB Apple Silicon Mac.</p><p class="tags">WebRTC, SIP, Twilio, Asterisk, GGUF, Llama.cpp</p></div>
+      <div class="pvis"><div class="lanes">
       <div class="lane blocked">
         <h5>Cellular call</h5>
         <ol>
@@ -148,84 +92,64 @@
           <li class="done">AI voice agent</li>
         </ol>
       </div>
-    </div>
-  </figure>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="case-head"><h3>Leman Health</h3><p class="meta">Senior iOS developer, Matellio</p></div>
-    <div class="case-body">
-      <p>Telehealth physiotherapy with separate apps for patients and therapists. Covers symptom reporting, therapist matching and assignment, real-time chat and guided exercise schedules.</p>
-      <p class="tags">Swift, WebSockets, REST, secure medical chat</p>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="case-head"><h3><img class="icon" src="img/phoenix.png" alt="">Phoenix</h3><p class="meta">Senior iOS developer, Matellio</p></div>
-    <div class="case-body">
-      <p>Payroll and workforce management for directors, HR and project managers: geolocated clock-in, weekly timesheets, expenses, leave quotas, overtime and role-based dashboards.</p>
-      <p class="tags">Swift, RBAC, geolocation, charts</p>
-      <p><a href="https://testflight.apple.com/join/CQGC3Szq" target="_blank" rel="noopener">Open the TestFlight beta</a></p>
-    </div>
-  </article>
+    </div></div>
+    </article>
+<article class="panel p-phoenix" id="app-phoenix">
+      <div class="ptext"><h3>Phoenix</h3><p class="role">Senior iOS developer, Matellio</p><p>Payroll and workforce management for directors, HR and project managers.</p><p class="tags">Swift, RBAC, geolocation, charts</p><div class="plinks"><a class="btn sm" href="https://testflight.apple.com/join/CQGC3Szq" target="_blank" rel="noopener">Open the TestFlight beta</a></div></div>
+      <div class="pvis"><div class="bigicon"><img src="img/phoenix.png" alt="Phoenix app icon" width="192" height="192"></div><ul class="feats"><li>Clock-in with location</li><li>Weekly timesheets</li><li>Expenses</li><li>Leave quotas</li><li>Overtime</li><li>Role-based dashboards</li></ul></div>
+    </article>
+<article class="panel p-kb" id="app-kb">
+      <div class="ptext"><h3>SmartiOS26Keyboard</h3><p class="role">Open source, MIT</p><p>Automatic keyboard management for iOS 26+, for UIKit and SwiftUI. One line to enable, no dependencies.</p><p class="tags">Swift 6.2, Swift Package Manager</p><div class="plinks"><a class="btn sm" href="https://github.com/madanaidev/SmartiOS26Keyboard" target="_blank" rel="noopener">View on GitHub</a></div></div>
+      <div class="pvis"><div class="phones "><div class="phone"><img src="img/kb-Tableview.jpg" alt="SmartiOS26Keyboard: table view" width="440" height="782"></div><div class="phone"><img src="img/kb-Phone.jpg" alt="SmartiOS26Keyboard: phone keypad" width="440" height="782"></div><div class="phone"><img src="img/kb-TextField.jpg" alt="SmartiOS26Keyboard: text field" width="440" height="782"></div></div></div>
+    </article>
+    <ul class="dock" id="dock"><li><button type="button" data-app="hart" aria-label="HART"><span class="ico d-hart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5.5 5.5l3 3M15.5 15.5l3 3M18.5 5.5l-3 3M8.5 15.5l-3 3"/></svg></span><b>HART</b></button></li><li><button type="button" data-app="setu" aria-label="Kumawat Setu"><span class="ico d-setu"><img src="img/k-icon.png" alt=""></span><b>Kumawat Setu</b></button></li><li><button type="button" data-app="veg" aria-label="VegFrooto"><span class="ico d-veg"><img src="img/v-icon.png" alt=""></span><b>VegFrooto</b></button></li><li><button type="button" data-app="talk" aria-label="TalkndhealAI"><span class="ico d-talk"><img src="img/tnh-icon.jpg" alt=""></span><b>TalkndhealAI</b></button></li><li><button type="button" data-app="voca" aria-label="Voca"><span class="ico d-voca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/></svg></span><b>Voca</b></button></li><li><button type="button" data-app="phoenix" aria-label="Phoenix"><span class="ico d-phoenix"><img src="img/phoenix.png" alt=""></span><b>Phoenix</b></button></li><li><button type="button" data-app="kb" aria-label="SmartiOS26 Keyboard"><span class="ico d-kb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2zM6 10h.1M10 10h.1M14 10h.1M18 10h.1M7 14h10"/></svg></span><b>SmartiOS26 Keyboard</b></button></li></ul>
   </div>
 </section>
 
-<section class="wrap" id="projects">
-  <h2 class="sec">All projects</h2>
-  <div class="tools">
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button data-filter="all" aria-pressed="true">All</button>
-      <button data-filter="ai" aria-pressed="false">AI and agentic</button>
-      <button data-filter="matellio" aria-pressed="false">Matellio</button>
-      <button data-filter="cg" aria-pressed="false">CG Technosoft</button>
-      <button data-filter="early" aria-pressed="false">Early career</button>
-    </div>
-    <label class="search"><span class="vh">Search projects</span><input id="project-search" type="search" placeholder="Search, e.g. WebRTC"></label>
-  </div>
+<section class="wrap" id="projects" data-shape="grid">
+  <h2>All 25 projects</h2>
+  <div class="tools"><div class="filters" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="ai" aria-pressed="false">AI and agentic</button><button type="button" data-filter="matellio" aria-pressed="false">Matellio</button><button type="button" data-filter="cg" aria-pressed="false">CG Technosoft</button><button type="button" data-filter="early" aria-pressed="false">Early career</button></div>
+  <label class="search"><span class="vh">Search projects</span><input id="project-search" type="search" placeholder="Search, e.g. WebRTC"></label></div>
   <p class="count" id="count" aria-live="polite"></p>
-  <ul class="list" id="project-list">
-    <li data-cat="ai"><div class="cover c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5.5 5.5l3 3M15.5 15.5l3 3M18.5 5.5l-3 3M8.5 15.5l-3 3"/></svg></div><h3>HART</h3><p>Multi-agent ADLC, from requirements and Jira tickets to tested code.</p><span>Multi-agent, MCP, RAG</span></li>
-    <li data-cat="ai"><div class="cover c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M4 18v-6M20 18v-6M2 12c6 0 8-6 10-6s4 6 10 6M9 18V9M15 18V9"/></svg></div><h3>K Setu</h3><p>Community engagement and local services platform.</p><span>FastAPI, Flutter</span></li>
-    <li data-cat="ai"><div class="cover c3"><img src="img/tnh-icon.jpg" alt="" loading="lazy"></div><h3>TalkndhealAI</h3><p>Bhagavad Gita lifestyle app with AI answers and expert chat.</p><span>SwiftUI, NLP</span></li>
-    <li data-cat="ai"><div class="cover c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/></svg></div><h3>Voca voice AI</h3><p>Call automation feasibility and VoIP architecture.</p><span>WebRTC, GGUF</span></li>
-    <li data-cat="ai"><div class="cover c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 9c0-4 3-6 7-6 0 4-3 6-7 6M12 13c0-3-3-5-7-5 0 3 3 5 7 5"/></svg></div><h3>VegFrooto</h3><p>Farm-to-consumer delivery with order tracking and dispatch.</p><span>Full-stack, cloud APIs</span></li>
-    <li data-cat="matellio"><div class="cover c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 7-9 12M6 11h3l1.5-3 3 6 1.5-3h3"/></svg></div><h3>Leman Health</h3><p>Physiotherapy apps for patients and therapists.</p><span>Swift, WebSockets</span></li>
-    <li data-cat="matellio"><div class="cover c2"><img src="img/phoenix.png" alt="" loading="lazy"></div><h3>Phoenix</h3><p>Payroll, timesheets and workforce management.</p><span>Swift, RBAC</span></li>
-    <li data-cat="matellio"><div class="cover c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg></div><h3>Muferral</h3><p>Marketplace to buy, sell or rent property, vehicles and services, in 12+ languages.</p><span>PubNub, Zendesk, Branch.io, S3</span></li>
-    <li data-cat="matellio"><div class="cover c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h6M7 9v6M17 6v12M14 8l3-2"/></svg></div><h3>1Plus1</h3><p>Project of the Quarter at Matellio, Q2 2022-23.</p><span>Award winner</span></li>
-    <li data-cat="matellio"><div class="cover c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13l2 2 4-4"/></svg></div><h3>Accu-Image</h3><p>Mobile invoice review and approval with email audit trails.</p><span>Workflow automation</span></li>
-    <li data-cat="matellio"><div class="cover c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg></div><h3>Credit360</h3><p>Credit score monitoring and financial health tracking.</p><span>Fintech</span></li>
-    <li data-cat="matellio"><div class="cover c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8a3 3 0 0 1 6 0"/></svg></div><h3>Wadhwas</h3><p>Retail shopping with product catalogues and secure checkout.</p><span>E-commerce</span></li>
-    <li data-cat="matellio"><div class="cover c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10M15 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10M9 5l2-2h2l2 2-3 3z"/></svg></div><h3>Juzmarried</h3><p>Matrimonial networking with verified profiles and messaging.</p><span>Social, messaging</span></li>
-    <li data-cat="matellio"><div class="cover c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 19h16M9 5v14M15 5v14M9 12h6"/></svg></div><h3>Steel Cart</h3><p>Bulk construction steel ordering, volume calculators and dispatch.</p><span>B2B e-commerce</span></li>
-    <li data-cat="matellio"><div class="cover c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M16 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M2 20c0-4 3-6 6-6s6 2 6 6M14 14c4 0 8 2 8 6"/></svg></div><h3>JCHSPFA / HKPFA</h3><p>Member app for events, news and rosters.</p><span>Community</span></li>
-    <li data-cat="matellio"><div class="cover c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5M12 17l3-3M12 17l3 3M12 7v5"/></svg></div><h3>Allegro and HKMC</h3><p>360-degree property tours with synced video, floorplans, donations and payments.</p><span>360 video, mapping</span></li>
-    <li data-cat="cg"><div class="cover c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4"/></svg></div><h3>Support Leaf</h3><p>Expert consulting with audio/video calls, chat and in-app purchases, in English and Arabic.</p><span>TokBox, QuickBlox, CallKit, PushKit</span></li>
-    <li data-cat="cg"><div class="cover c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></div><h3>Judaísmo a fondo</h3><p>Spanish educational app with document, audio and video players.</p><span>Multimedia</span></li>
-    <li data-cat="cg"><div class="cover c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></div><h3>Orderstay</h3><p>Mobile concierge connecting hotel guests and staff.</p><span>Hospitality, messaging</span></li>
-    <li data-cat="early"><div class="cover c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4 0 6-2 6-5H6c0 3 2 5 6 5M12 13c-3-3-1-6 0-9 1 3 3 6 0 9"/></svg></div><h3>Mobile Pandit and Pandit Pro</h3><p>Ritual guidance and devotional audio with background playback and subscriptions.</p><span>Audio, subscriptions</span></li>
-    <li data-cat="early"><div class="cover c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM10 9l5 3-5 3z"/></svg></div><h3>Mybag</h3><p>Arabic educational video streaming.</p><span>Video streaming</span></li>
-    <li data-cat="early"><div class="cover c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 11h10l2-8H7M9 20h.1M17 20h.1"/></svg></div><h3>Martgram</h3><p>English/Arabic marketplace with Instagram integration and payments.</p><span>E-commerce</span></li>
-    <li data-cat="early"><div class="cover c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l7-7"/></svg></div><h3>Raydaar</h3><p>Security app built on geo-fencing.</p><span>Geo-fencing</span></li>
-    <li data-cat="early"><div class="cover c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12M12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5"/></svg></div><h3>Localgenii</h3><p>Travel app with instant messaging.</p><span>Messaging</span></li>
-    <li data-cat="early"><div class="cover c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4M7 9h6M7 12h9"/></svg></div><h3>Online shopping portal</h3><p>Database design and transaction pipeline, built during my MCA.</p><span>Web, database</span></li>
+  <ul class="home" id="project-list">
+<li data-cat="ai"><button type="button"><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5.5 5.5l3 3M15.5 15.5l3 3M18.5 5.5l-3 3M8.5 15.5l-3 3"/></svg></span><b>HART</b></button><div class="info"><p>Multi-agent ADLC, from requirements and Jira tickets to tested code.</p><span>Multi-agent, MCP, RAG</span></div></li>
+<li data-cat="ai"><button type="button"><span class="ico c2"><img src="img/k-icon.png" alt="" loading="lazy"></span><b>Kumawat Setu</b></button><div class="info"><p>Community app for news, matrimony, jobs and scholarships.</p><span>FastAPI, Flutter</span></div></li>
+<li data-cat="ai"><button type="button"><span class="ico c3"><img src="img/tnh-icon.jpg" alt="" loading="lazy"></span><b>TalkndhealAI</b></button><div class="info"><p>Bhagavad Gita lifestyle app with AI answers and expert chat.</p><span>SwiftUI, NLP</span></div></li>
+<li data-cat="ai"><button type="button"><span class="ico c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/></svg></span><b>Voca voice AI</b></button><div class="info"><p>Call automation feasibility and VoIP architecture.</p><span>WebRTC, GGUF</span></div></li>
+<li data-cat="ai"><button type="button"><span class="ico c0"><img src="img/v-icon.png" alt="" loading="lazy"></span><b>VegFrooto</b></button><div class="info"><p>Fruit and vegetable delivery from local stores, with order tracking.</p><span>Full-stack, cloud APIs</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 7-9 12M6 11h3l1.5-3 3 6 1.5-3h3"/></svg></span><b>Leman Health</b></button><div class="info"><p>Physiotherapy apps for patients and therapists.</p><span>Swift, WebSockets</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c2"><img src="img/phoenix.png" alt="" loading="lazy"></span><b>Phoenix</b></button><div class="info"><p>Payroll, timesheets and workforce management.</p><span>Swift, RBAC</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg></span><b>Muferral</b></button><div class="info"><p>Marketplace to buy, sell or rent property, vehicles and services, in 12+ languages.</p><span>PubNub, Zendesk, Branch.io, S3</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h6M7 9v6M17 6v12M14 8l3-2"/></svg></span><b>1Plus1</b></button><div class="info"><p>Project of the Quarter at Matellio, Q2 2022-23.</p><span>Award winner</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13l2 2 4-4"/></svg></span><b>Accu-Image</b></button><div class="info"><p>Mobile invoice review and approval with email audit trails.</p><span>Workflow automation</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 15l4-5"/></svg></span><b>Credit360</b></button><div class="info"><p>Credit score monitoring and financial health tracking.</p><span>Fintech</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8a3 3 0 0 1 6 0"/></svg></span><b>Wadhwas</b></button><div class="info"><p>Retail shopping with product catalogues and secure checkout.</p><span>E-commerce</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10M15 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10M9 5l2-2h2l2 2-3 3z"/></svg></span><b>Juzmarried</b></button><div class="info"><p>Matrimonial networking with verified profiles and messaging.</p><span>Social, messaging</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 19h16M9 5v14M15 5v14M9 12h6"/></svg></span><b>Steel Cart</b></button><div class="info"><p>Bulk construction steel ordering, volume calculators and dispatch.</p><span>B2B e-commerce</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M16 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M2 20c0-4 3-6 6-6s6 2 6 6M14 14c4 0 8 2 8 6"/></svg></span><b>JCHSPFA / HKPFA</b></button><div class="info"><p>Member app for events, news and rosters.</p><span>Community</span></div></li>
+<li data-cat="matellio"><button type="button"><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5M12 17l3-3M12 17l3 3M12 7v5"/></svg></span><b>Allegro and HKMC</b></button><div class="info"><p>360-degree property tours with synced video, floorplans, donations and payments.</p><span>360 video, mapping</span></div></li>
+<li data-cat="cg"><button type="button"><span class="ico c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4"/></svg></span><b>Support Leaf</b></button><div class="info"><p>Expert consulting with audio/video calls, chat and in-app purchases, in English and Arabic.</p><span>TokBox, QuickBlox, CallKit, PushKit</span></div></li>
+<li data-cat="cg"><button type="button"><span class="ico c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></span><b>Judaísmo a fondo</b></button><div class="info"><p>Spanish educational app with document, audio and video players.</p><span>Multimedia</span></div></li>
+<li data-cat="cg"><button type="button"><span class="ico c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M10 8h4"/></svg></span><b>Orderstay</b></button><div class="info"><p>Mobile concierge connecting hotel guests and staff.</p><span>Hospitality, messaging</span></div></li>
+<li data-cat="early"><button type="button"><span class="ico c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4 0 6-2 6-5H6c0 3 2 5 6 5M12 13c-3-3-1-6 0-9 1 3 3 6 0 9"/></svg></span><b>Mobile Pandit and Pandit Pro</b></button><div class="info"><p>Ritual guidance and devotional audio with background playback and subscriptions.</p><span>Audio, subscriptions</span></div></li>
+<li data-cat="early"><button type="button"><span class="ico c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM10 9l5 3-5 3z"/></svg></span><b>Mybag</b></button><div class="info"><p>Arabic educational video streaming.</p><span>Video streaming</span></div></li>
+<li data-cat="early"><button type="button"><span class="ico c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 11h10l2-8H7M9 20h.1M17 20h.1"/></svg></span><b>Martgram</b></button><div class="info"><p>English/Arabic marketplace with Instagram integration and payments.</p><span>E-commerce</span></div></li>
+<li data-cat="early"><button type="button"><span class="ico c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l7-7"/></svg></span><b>Raydaar</b></button><div class="info"><p>Security app built on geo-fencing.</p><span>Geo-fencing</span></div></li>
+<li data-cat="early"><button type="button"><span class="ico c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-6-7-9-7-12a7 7 0 0 1 14 0c0 3-2 6-7 12M12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5"/></svg></span><b>Localgenii</b></button><div class="info"><p>Travel app with instant messaging.</p><span>Messaging</span></div></li>
+<li data-cat="early"><button type="button"><span class="ico c0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4M7 9h6M7 12h9"/></svg></span><b>Online shopping portal</b></button><div class="info"><p>Database design and transaction pipeline, built during my MCA.</p><span>Web, database</span></div></li>
   </ul>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-icon"></div><h3 id="sheet-title"></h3><p id="sheet-text"></p><p class="tags" id="sheet-tags"></p><form method="dialog"><button class="btn sm">Close</button></form></dialog>
 </section>
 
-<section class="wrap" id="awards">
-  <h2 class="sec">Company awards</h2>
-  <p class="intro">Recognition at Matellio and CG Technosoft</p>
+<section class="wrap" id="awards" data-shape="star">
+  <h2>Company awards</h2>
+  <p class="intro">Recognition at Matellio and CG Technosoft.</p>
   <ul class="awards">
-    <li><svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M38 92l-10 50 32-16 32 16-10-50z" fill="url(#m1)" opacity=".55"/><path d="M60 4l14 9 17-1 7 15 15 8-2 17 8 14-11 13-2 17-17 4-11 13-16-6-16 6-11-13-17-4-2-17L-3 66l8-14-2-17 15-8 7-15 17 1z" transform="translate(2 0) scale(.97)" fill="url(#m1)"/><circle cx="60" cy="60" r="36" fill="#0b1224" stroke="#fff" stroke-opacity=".5"/><path d="M60 38v12M60 70v12M38 60h12M70 60h12M60 50a10 10 0 1 0 0 20 10 10 0 0 0 0-20M45 45l6 6M69 69l6 6M75 45l-6 6M51 69l-6 6" fill="none" stroke="url(#m1)" stroke-width="4" stroke-linecap="round"/></svg><h3>AI Innovation Excellence Team</h3><p>Q1 2026-27, for HART (team award)</p></li>
-    <li><svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="m2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M38 92l-10 50 32-16 32 16-10-50z" fill="url(#m2)" opacity=".55"/><path d="M60 4l14 9 17-1 7 15 15 8-2 17 8 14-11 13-2 17-17 4-11 13-16-6-16 6-11-13-17-4-2-17L-3 66l8-14-2-17 15-8 7-15 17 1z" transform="translate(2 0) scale(.97)" fill="url(#m2)"/><circle cx="60" cy="60" r="36" fill="#0b1224" stroke="#fff" stroke-opacity=".5"/><path d="M46 42h28v12a14 14 0 0 1-28 0zM60 68v10M50 80h20M46 46h-8c0 8 3 12 9 12M74 46h8c0 8-3 12-9 12" fill="none" stroke="url(#m2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Project of the Quarter</h3><p>Q2 2022-23, for 1Plus1</p></li>
-    <li><svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="m3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M38 92l-10 50 32-16 32 16-10-50z" fill="url(#m3)" opacity=".55"/><path d="M60 4l14 9 17-1 7 15 15 8-2 17 8 14-11 13-2 17-17 4-11 13-16-6-16 6-11-13-17-4-2-17L-3 66l8-14-2-17 15-8 7-15 17 1z" transform="translate(2 0) scale(.97)" fill="url(#m3)"/><circle cx="60" cy="60" r="36" fill="#0b1224" stroke="#fff" stroke-opacity=".5"/><path d="M60 36l7.5 15.5 17 2.3-12.4 11.8 3 17L60 74.4 44.900 82.600l3-17L35.500 53.800l17-2.300z" fill="url(#m3)"/></svg><h3>Star Achiever, Mobile</h3><p>Three times: Q3 2018-19, Q2 2020-21, Q3 2023-24</p></li>
+    <li><svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M38 92l-10 50 32-16 32 16-10-50z" fill="url(#m1)" opacity=".55"/><path d="M60 4l14 9 17-1 7 15 15 8-2 17 8 14-11 13-2 17-17 4-11 13-16-6-16 6-11-13-17-4-2-17L-3 66l8-14-2-17 15-8 7-15 17 1z" transform="translate(2 0) scale(.97)" fill="url(#m1)"/><circle cx="60" cy="60" r="36" fill="#0b1224" stroke="#fff" stroke-opacity=".5"/><path d="M60 38v12M60 70v12M38 60h12M70 60h12M60 50a10 10 0 1 0 0 20 10 10 0 0 0 0-20M45 45l6 6M69 69l6 6M75 45l-6 6M51 69l-6 6" fill="none" stroke="url(#m1)" stroke-width="4" stroke-linecap="round"/></svg><div><h3>AI Innovation Excellence Team</h3><p>Q1 2026-27, for HART (team award)</p></div></li>
+    <li><svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="m2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path d="M38 92l-10 50 32-16 32 16-10-50z" fill="url(#m2)" opacity=".55"/><path d="M60 4l14 9 17-1 7 15 15 8-2 17 8 14-11 13-2 17-17 4-11 13-16-6-16 6-11-13-17-4-2-17L-3 66l8-14-2-17 15-8 7-15 17 1z" transform="translate(2 0) scale(.97)" fill="url(#m2)"/><circle cx="60" cy="60" r="36" fill="#0b1224" stroke="#fff" stroke-opacity=".5"/><path d="M46 42h28v12a14 14 0 0 1-28 0zM60 68v10M50 80h20M46 46h-8c0 8 3 12 9 12M74 46h8c0 8-3 12-9 12" fill="none" stroke="url(#m2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Project of the Quarter</h3><p>Q2 2022-23, for 1Plus1</p></div></li>
+    <li><svg class="medal" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="m3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6ee7b7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M38 92l-10 50 32-16 32 16-10-50z" fill="url(#m3)" opacity=".55"/><path d="M60 4l14 9 17-1 7 15 15 8-2 17 8 14-11 13-2 17-17 4-11 13-16-6-16 6-11-13-17-4-2-17L-3 66l8-14-2-17 15-8 7-15 17 1z" transform="translate(2 0) scale(.97)" fill="url(#m3)"/><circle cx="60" cy="60" r="36" fill="#0b1224" stroke="#fff" stroke-opacity=".5"/><path d="M60 36l7.5 15.5 17 2.3-12.4 11.8 3 17L60 74.4 44.900 82.600l3-17L35.500 53.800l17-2.300z" fill="url(#m3)"/></svg><div><h3>Star Achiever, Mobile</h3><p>Three times: Q3 2018-19, Q2 2020-21, Q3 2023-24</p></div></li>
   </ul>
-</section>
-
-<section class="wrap" id="badges">
-  <h2 class="sec">Verified badges</h2>
+  <h2 class="second" id="badges">Verified badges</h2>
   <p class="intro">Select a badge to verify it on Credly.</p>
   <ul class="badges">
     <li><a href="https://www.credly.com/badges/2234bce7-eee7-4e82-ae88-19240ac16111" target="_blank" rel="noopener"><img src="img/badge04.png" width="320" height="320" loading="lazy" alt=""><b>Building AI Agents with MongoDB</b><span>MongoDB, 2026</span></a></li>
@@ -243,21 +167,8 @@
   </ul>
 </section>
 
-<section class="wrap" id="open-source">
-  <h2 class="sec">Open source</h2>
-  <div class="case wide split oss"><div><h3>SmartiOS26Keyboard in action</h3><p class="meta">Screens from the demo app</p><pre class="code"><code>import SmartiOS26Keyboard
-
-SmartKeyboardManager.shared
-    .isEnabled = true</code></pre></div><div class="fan"><div class="phone"><img src="img/kb-Tableview.jpg" loading="lazy" alt="Table view demo"></div><div class="phone"><img src="img/kb-Phone.jpg" loading="lazy" alt="Phone keypad demo"></div><div class="phone"><img src="img/kb-TextField.jpg" loading="lazy" alt="Text field demo"></div><div class="phone"><img src="img/kb-ScrollView.jpg" loading="lazy" alt="Scroll view demo"></div><div class="phone"><img src="img/kb-TextView.jpg" loading="lazy" alt="Text view demo"></div></div></div>
-  <dl class="skills">
-    <div><dt><a href="https://github.com/madanaidev/SmartiOS26Keyboard" target="_blank" rel="noopener">SmartiOS26Keyboard</a></dt><dd>Automatic keyboard management for iOS 26+, for UIKit and SwiftUI. One line to enable, no dependencies. Swift 6.2, MIT.</dd></div>
-    <div><dt><a href="https://github.com/madanaidev/SmartImageView" target="_blank" rel="noopener">SmartImageView</a></dt><dd>Pinch-to-zoom images with spring-back for SwiftUI and UIKit on iOS 16+. Swift 5.9+, MIT.</dd></div>
-    <div><dt><a href="https://github.com/madanaidev/SmartImageViewAndroid" target="_blank" rel="noopener">SmartImageViewAndroid</a></dt><dd>The Android counterpart, built entirely in Jetpack Compose. Kotlin, MIT.</dd></div>
-  </dl>
-</section>
-
-<section class="wrap" id="experience">
-  <h2 class="sec">Experience</h2>
+<section class="wrap" id="experience" data-shape="helix">
+  <h2>Experience</h2>
   <div class="jobs">
   <div class="job"><p class="when">Feb 2021 – present</p><div><h3>Senior iOS and Full-Stack Developer, Technical Lead</h3><p class="meta">Matellio Inc, Jaipur</p>
     <ul><li>Lead design, development and maintenance of complex iOS applications.</li><li>Work directly with clients on status, requirement changes and technical solutions.</li><li>Mentor engineers, review code and run delivery with design, backend, DevOps and QA.</li><li>Run sprints in Jira and automate releases with Fastlane and GitHub Actions.</li></ul></div></div>
@@ -270,8 +181,8 @@ SmartKeyboardManager.shared
   </div>
 </section>
 
-<section class="wrap" id="skills">
-  <h2 class="sec">Skills</h2>
+<section class="wrap" id="skills" data-shape="code">
+  <h2>Skills</h2>
   <dl class="skills">
     <div><dt>AI and agents</dt><dd class="chips"><span>Multi-agent orchestration</span><span>agentic development life cycle (ADLC)</span><span>MCP</span><span>RAG</span><span>vector search</span><span>Claude</span><span>Gemini and OpenAI APIs</span><span>local GGUF models with Llama.cpp</span><span>Cursor</span><span>Antigravity</span></dd></div>
     <div><dt>iOS</dt><dd class="chips"><span>Swift</span><span>SwiftUI</span><span>Objective-C</span><span>Combine</span><span>Core Data</span><span>Core Animation</span><span>CallKit</span><span>PushKit</span><span>Xcode</span><span>Instruments</span></dd></div>
@@ -281,38 +192,31 @@ SmartKeyboardManager.shared
     <div><dt>Real-time and SDKs</dt><dd class="chips"><span>WebRTC</span><span>Twilio</span><span>Vonage (TokBox)</span><span>QuickBlox</span><span>PubNub</span><span>Stripe</span><span>Zendesk</span><span>Branch.io</span></dd></div>
     <div><dt>Delivery</dt><dd class="chips"><span>Agile/Scrum</span><span>Jira</span><span>Fastlane</span><span>GitHub Actions</span><span>TestFlight</span><span>App Store review</span><span>TDD</span><span>MVVM</span><span>Clean Architecture</span></dd></div>
   </dl>
-
-  <h2 class="sec sub">Education and certifications</h2>
-  <dl class="skills">
+  <div class="two">
+    <div><h2 class="second">Open source</h2><dl class="skills">
+    <div><dt><a href="https://github.com/madanaidev/SmartiOS26Keyboard" target="_blank" rel="noopener">SmartiOS26Keyboard</a></dt><dd>Automatic keyboard management for iOS 26+, for UIKit and SwiftUI. One line to enable, no dependencies. Swift 6.2, MIT.</dd></div>
+    <div><dt><a href="https://github.com/madanaidev/SmartImageView" target="_blank" rel="noopener">SmartImageView</a></dt><dd>Pinch-to-zoom images with spring-back for SwiftUI and UIKit on iOS 16+. Swift 5.9+, MIT.</dd></div>
+    <div><dt><a href="https://github.com/madanaidev/SmartImageViewAndroid" target="_blank" rel="noopener">SmartImageViewAndroid</a></dt><dd>The Android counterpart, built entirely in Jetpack Compose. Kotlin, MIT.</dd></div>
+  </dl></div>
+    <div><h2 class="second">Education and certifications</h2><dl class="skills">
     <div><dt>MCA, 2016</dt><dd>Govt. Engineering College, Bikaner (RTU), 75%</dd></div>
     <div><dt>B.Sc. IT, 2012</dt><dd>Sikkim Manipal University, 62.78%</dd></div>
     <div><dt>Certifications</dt><dd>AI Engineering Mastermind, Outskill (June 2026)<br>Claude 101, Anthropic Skilljar (May 2026)<br>iOS with Swift training, GempulseInfotech (2016)</dd></div>
-  </dl>
+  </dl></div>
+  </div>
 </section>
 
-<section class="wrap" id="terminal">
-  <h2 class="sec">Prefer a terminal?</h2>
-  <div class="term">
-    <div class="term-out" id="term-out" role="log" aria-live="polite" tabindex="0"><div>Type a command, or pick one below. Try “find swift”.</div></div>
-    <form id="term-form"><label for="term-in">$<span class="vh"> command</span></label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"><button>Run</button></form>
+<section class="wrap" id="contact" data-shape="portrait">
+  <div class="end">
+    <div class="cbox"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m interested in architect, staff engineer, technical lead and hands-on individual contributor roles.</p>
+      <div class="actions"><a class="btn fill" href="mailto:swtumadan@gmail.com">swtumadan@gmail.com</a><button class="btn" id="copy-btn" type="button">Copy email</button><a class="btn" href="tel:+917737333527">+91 77373 33527</a></div>
+      <p class="links"><a href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/madanaidev" target="_blank" rel="noopener">GitHub</a><a href="https://www.credly.com/users/madan-kumawat.70b43c5f" target="_blank" rel="noopener">Credly</a></p></div>
+    <div class="term" id="terminal"><div class="term-out" id="term-out" role="log" aria-live="polite" tabindex="0"><div>Type a command. Try “find swift” or “help”.</div></div><form id="term-form"><label for="term-in">$<span class="vh"> command</span></label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"><button>Run</button></form></div>
   </div>
-  <div class="filters presets"><button data-cmd="summary">summary</button><button data-cmd="ai-stack">ai-stack</button><button data-cmd="projects">projects</button><button data-cmd="contact">contact</button></div>
-</section>
-
-<section class="contact wrap" id="contact">
-  <div class="panel">
-    <h2>Hiring for AI, full-stack or mobile?</h2>
-    <p>I’m interested in architect, staff engineer, technical lead and hands-on individual contributor roles.</p>
-    <div class="actions">
-      <a class="btn solid" href="mailto:swtumadan@gmail.com">swtumadan@gmail.com</a>
-      <button class="btn line" id="copy-btn" type="button">Copy email</button>
-      <a class="btn line" href="tel:+917737333527">+91 77373 33527</a>
-    </div>
-    <p class="links"><a href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/madanaidev" target="_blank" rel="noopener">GitHub</a> <a href="https://www.credly.com/users/madan-kumawat.70b43c5f" target="_blank" rel="noopener">Credly</a></p>
-    <p class="foot">Jaipur, Rajasthan, India. © <span id="year">2026</span> Madan Kumawat</p>
-  </div>
+  <p class="foot">Jaipur, Rajasthan, India. © <span id="year">2026</span> Madan Kumawat</p>
 </section>
 </main>
-<script src="script.js" defer></script>
+<script src="portrait.js?v=4" defer></script>
+<script src="script.js?v=4" defer></script>
 </body>
 </html>
