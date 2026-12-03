@@ -288,7 +288,8 @@ input.addEventListener('keydown', e => {
   vec4 glass(vec2 q){float k=1.+lift*.03,a=.02*lift;vec2 d=q-vec2(66.,46.-21.5*lift);d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;d/=vec2(k,k*(1.-.1*lift));vec2 s=(d+vec2(66.,46.))/132.;return texture2D(gls,s);}
   vec3 face(vec2 q){vec3 c=texture2D(tex,clamp(q/132.,0.,1.)).rgb;
     vec2 e=(q-vec2(44.,34.))/vec2(46.,24.);if(lift>.02&&e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.){vec4 p=texture2D(eye,e);c=c*(1.-p.a)+p.rgb;}
-    c*=1.-.3*smoothstep(.05,.4,lift)*glass(q-vec2(0.,1.2)).a;vec4 s=glass(q);return mix(c,s.rgb,s.a);}
+    float sh=.25*(glass(q-vec2(0.,1.4)).a+glass(q-vec2(.9,1.)).a+glass(q-vec2(-.9,1.)).a+glass(q-vec2(0.,2.2)).a);
+    c*=1.-.2*smoothstep(.05,.4,lift)*sh;vec4 s=glass(q);return c*(1.-s.a)+s.rgb;}
   void main(){
     vec2 q=view+(v-.5)*zoom;                       // photo units
     q.y-=breath*smoothstep(70.,110.,q.y);
@@ -297,16 +298,19 @@ input.addEventListener('keydown', e => {
     vec2 nk=vec2(66.,88.);vec2 d=q-nk;float a=-roll*head;q=nk+mat2(cos(a),-sin(a),sin(a),cos(a))*d;
     float depth=.55*head+.75*g((q-vec2(66.,48.))/vec2(17.,24.))+.35*g((q-vec2(66.5,53.))/vec2(5.,7.));
     q-=rot*depth*vec2(3.1,2.5)*head;
-    // Talking: the jaw drops below the lip line
-    float lip=65.3+.03*(q.x-67.)*-1.,px=max(0.,1.-pow((q.x-67.)/7.6,2.)),jw=exp(-pow((q.x-67.)/15.,2.));
-    float gap=talk*3.1*px,ml=0.;vec3 mouth=vec3(.16,.05,.05);
-    if(q.y>lip){
-      if(q.y<lip+gap){ml=smoothstep(0.,.5,q.y-lip)*smoothstep(0.,.5,lip+gap-q.y);mouth=mix(vec3(.93,.9,.86),mouth,smoothstep(.2,.75,(q.y-lip)/max(talk*2.2,.2)));mouth*=.55+.45*px;}
-      float s=1.-smoothstep(lip+8.,lip+30.,q.y);q.y-=talk*3.1*mix(jw*.75,px,g(vec2((q.x-67.)/9.,(q.y-lip)/4.)))*s;
-      if(ml>0.)q.y=lip;
+    // Talking: the lower lip drops and opens a soft, lens-shaped mouth. The opening and the pull on the
+    // lower lip both fade to zero at the corners, so nothing outside the mouth is ever stretched or torn.
+    float mx=(q.x-66.)/6.,px=max(0.,1.-mx*mx);px*=px;
+    float lip=62.9-.12*(q.x-66.),open=talk*2.1*px,dy=q.y-lip,ml=0.;vec3 mouth=vec3(.13,.045,.04);
+    if(dy>0.&&open>.01){
+      if(dy<open){
+        ml=smoothstep(0.,.55,dy)*smoothstep(0.,.55,open-dy)*smoothstep(0.,.3,px);
+        mouth=mix(vec3(.4,.33,.3),mouth,smoothstep(0.,.45,dy/open))*(.6+.4*px);
+        q.y=lip;
+      } else q.y-=open*(1.-smoothstep(0.,20.,dy-open));
     }
     // Smile: corners go out and up, cheeks lift
-    vec2 l=(q-vec2(59.3,65.4))/vec2(6.5,5.5),r=(q-vec2(74.7,64.4))/vec2(6.5,5.5);
+    vec2 l=(q-vec2(60.6,63.8))/vec2(5.5,4.5),r=(q-vec2(71.4,62.4))/vec2(5.5,4.5);
     q-=smile*(vec2(-1.5,-2.1)*g(l)+vec2(1.5,-2.1)*g(r));
     q-=smile*vec2(0.,-.7)*(g((q-vec2(53.,56.))/vec2(6.,4.))+g((q-vec2(79.,55.))/vec2(6.,4.)));
     vec3 c=face(q);
@@ -315,6 +319,7 @@ input.addEventListener('keydown', e => {
   gl.linkProgram(pr); gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   const texs = ['tex', 'gls', 'eye'].map((n, i) => {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -322,17 +327,51 @@ input.addEventListener('keydown', e => {
     if (i < 2) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i ? spec : base);
     return t;
   });
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   const un = Object.fromEntries(['rot', 'view', 'roll', 'smile', 'talk', 'breath', 'zoom', 'lift'].map(n => [n, gl.getUniformLocation(pr, n)]));
   const fit = () => { const s = Math.round(host.clientWidth * Math.min(2, devicePixelRatio || 1)); cv.width = cv.height = s; gl.viewport(0, 0, s, s); };
   fit(); addEventListener('resize', fit);
 
   // Behaviour
-  const S = { lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
+  const S = { act: 0, lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
   let hover = false, awakeUntil = 0, wink = -9e9, talkUntil = 0, nextBlink = 0, blinkAt = -9e9, nextShow = 0, li = -1, mx = early && early[0], my = early && early[1], visible = true, sayT, last = 0;
   const lines = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
-  const say = () => { li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); };
+  // Voice: the browser's own speech reads each line while the mouth moves. It tries to speak straight away;
+  // browsers that block sound until the visitor interacts get it on the first click, tap or key press anywhere.
+  let saidAt = -9e9;
+  const vbtn = $('#voice'), synth = window.speechSynthesis;
+  let voiceOn = localStorage.getItem('voice') !== 'off', spoke = false;
+  const pick = () => {
+    const en = synth.getVoices().filter(v => /^en/i.test(v.lang));
+    const male = /rishi|ravi|prabhat|daniel|david|alex|aaron|arthur|guy|male/i;
+    return en.find(v => /en.IN/i.test(v.lang) && male.test(v.name)) || en.find(v => male.test(v.name)) || en.find(v => /en.IN/i.test(v.lang)) || en[0] || null;
+  };
+  const voiceUI = () => { const on = voiceOn, l = on ? 'Turn off voice' : 'Turn on voice'; vbtn.setAttribute('aria-pressed', on); vbtn.setAttribute('aria-label', l); vbtn.title = l; };
+  const speak = text => {
+    if (!synth || !voiceOn) return;
+    synth.cancel();
+    const ut = new SpeechSynthesisUtterance(text.replace(/’/g, "'"));
+    const v = pick(); if (v) { ut.voice = v; ut.lang = v.lang; }
+    ut.rate = 1; ut.pitch = 0.95;
+    ut.onstart = () => { spoke = true; talkUntil = performance.now() + 8000; };
+    ut.onend = ut.onerror = () => { talkUntil = Math.min(talkUntil, performance.now() + 60); };
+    synth.speak(ut);
+  };
+  if (synth) {
+    vbtn.hidden = false; synth.getVoices(); voiceUI();
+    const first = e => {
+      ['pointerdown', 'keydown'].forEach(n => removeEventListener(n, first, true));
+      if (spoke || !voiceOn || e.target.closest('#voice')) return;
+      setTimeout(() => { if (!spoke && !synth.speaking) { awakeUntil = performance.now() + 4500; saidAt = -9e9; li = -1; say(); } }, 0);
+    };
+    ['pointerdown', 'keydown'].forEach(n => addEventListener(n, first, true));
+  }
+  const say = () => { if (performance.now() - saidAt < 600) return; saidAt = performance.now(); li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); speak(lines[li]); };
   host.addEventListener('click', () => { const t = performance.now(); awakeUntil = t + 4500; wink = t; say(); });
+  vbtn.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    localStorage.setItem('voice', voiceOn ? 'on' : 'off'); voiceUI();
+    if (voiceOn) { const t = performance.now(); awakeUntil = t + 4500; say(); } else synth.cancel();
+  });
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mx = e.clientX; my = e.clientY; } }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { mx = null; });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
@@ -351,17 +390,24 @@ input.addEventListener('keydown', e => {
     const b = host.getBoundingClientRect(), idle = mx === null;
     const gx = idle ? Math.sin(t / 1300) * 0.6 : clamp((mx - b.left - b.width / 2) / (b.width * 0.75)), gy = idle ? Math.sin(t / 1900) * 0.35 : clamp((my - b.top - b.height * 0.42) / (b.height * 0.75));
     for (let q = 0, n = Math.ceil(dt / 0.016), h = dt / n; q < n; q++) { S.v += ((awake ? 1 : 0) - S.lift) * 130 * h - S.v * 13 * h; S.lift += S.v * h; }
-    S.gx += (gx - S.gx) * e(11); S.gy += (gy - S.gy) * e(11);
     const sway = Math.sin(t / 1700) * 0.16, talking = t < talkUntil, wk = t - wink < 600;
-    S.rx += (clamp(gx * 0.95 + sway) - S.rx) * e(4); S.ry += (clamp(gy * 0.8 + Math.sin(t / 2300) * 0.12 + (talking ? Math.sin(t / 130) * 0.1 : 0)) - S.ry) * e(4);
-    S.roll += (Math.sin(t / 2100) * 0.022 + S.rx * 0.03 + (wk ? 0.07 : 0) - S.roll) * e(5);
-    S.smile += ((wk ? 1.2 : awake ? 0.75 : 0.12) - S.smile) * e(6);
+    // At rest the head eases back to the photo's own pose, then the canvas fades out so the original photo shows
+    const live = awake || talking || t - wink < 1200;
+    S.act += ((live ? 1 : 0) - S.act) * e(live ? 9 : 2.2);
+    const a = S.act;
+    S.gx += (gx - S.gx) * e(11); S.gy += (gy - S.gy) * e(11);
+    S.rx += (a * clamp(gx * 0.95 + sway) - S.rx) * e(4); S.ry += (a * clamp(gy * 0.8 + Math.sin(t / 2300) * 0.12 + (talking ? Math.sin(t / 130) * 0.1 : 0)) - S.ry) * e(4);
+    S.roll += (a * (Math.sin(t / 2100) * 0.022 + S.rx * 0.03 + (wk ? 0.07 : 0)) - S.roll) * e(5);
+    S.smile += ((wk ? 1.2 : awake ? 0.75 : 0.12 * a) - S.smile) * e(6);
     S.brow += ((awake ? -S.gy * 0.7 + (wk || (talking && Math.sin(t / 260) > 0.4) ? 0.8 : 0) : 0) - S.brow) * e(9);
     S.talk += ((talking ? 0.25 + 0.75 * Math.abs(Math.sin(t / 88) * Math.sin(t / 143 + 1)) : 0) - S.talk) * e(20);
     if (t > nextBlink) { blinkAt = t; nextBlink = t + 1900 + Math.random() * 2800; }
     const bp = (t - blinkAt) / 180, bl = bp < 1 ? Math.sin(Math.PI * bp) : 0;
     S.b1 += ((wk ? 1 : 0) - S.b1) * e(22);
     const lift = Math.max(0, Math.min(1.12, S.lift));
+    const op = Math.min(1, Math.max(0, (a - 0.04) * 5, lift * 20));
+    cv.style.opacity = op.toFixed(3);
+    if (!op) return;
 
     if (lift > 0.02) {
       cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, comp.width, comp.height); cg.setTransform(1, 0, 0, 1, -44 * u, -34 * u);
@@ -370,7 +416,7 @@ input.addEventListener('keydown', e => {
     }
     gl.uniform1f(un.lift, lift);
     gl.uniform2f(un.rot, S.rx, S.ry); gl.uniform2f(un.view, 65.5, 48); gl.uniform1f(un.zoom, 84);
-    gl.uniform1f(un.roll, S.roll); gl.uniform1f(un.smile, S.smile); gl.uniform1f(un.talk, S.talk); gl.uniform1f(un.breath, Math.sin(t / 1300) * 0.5);
+    gl.uniform1f(un.roll, S.roll); gl.uniform1f(un.smile, S.smile); gl.uniform1f(un.talk, S.talk); gl.uniform1f(un.breath, Math.sin(t / 1300) * 0.5 * a);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
   requestAnimationFrame(draw);
