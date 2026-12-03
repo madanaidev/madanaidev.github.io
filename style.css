@@ -252,7 +252,7 @@ dialog .ico{width:5.5rem;height:5.5rem;margin:0 auto 1rem}dialog h3{font-size:1.
 .orbit canvas{position:absolute;inset:0;width:100%;height:100%}
 #rain{inset:-8%;width:116%;height:116%;opacity:.16;border-radius:50%}
 .portrait{position:absolute;inset:25%;border-radius:50%;padding:5px;background:conic-gradient(#818cf8,#22d3ee,#34d399,#c084fc,#818cf8);box-shadow:0 0 90px rgba(99,102,241,.55);z-index:5;cursor:pointer;touch-action:manipulation}
-.portrait img,.portrait canvas{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;object-position:50% 0;border-radius:50%;border:4px solid var(--bg)}
+.portrait .pclip,.portrait canvas{position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);border-radius:50%;border:4px solid var(--bg)}.portrait .pclip{overflow:hidden}/* same crop as the canvas: 84 of 132 units, starting at (23.5, 6) */.portrait .pclip img{position:absolute;max-width:none;width:157.143%;height:157.143%;left:-27.976%;top:-7.143%}
 .sats li{position:absolute;left:50%;top:50%;padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(129,140,248,.7);background:#0b1224;font:600 .9rem var(--mono);white-space:nowrap;will-change:transform;transform:translate(-50%,-50%) rotate(calc(var(--i)*45deg)) translateY(-12.5rem) rotate(calc(var(--i)*-45deg))}
 .sats li:nth-child(1){--i:0}.sats li:nth-child(2){--i:1}.sats li:nth-child(3){--i:2}.sats li:nth-child(4){--i:3}.sats li:nth-child(5){--i:4}.sats li:nth-child(6){--i:5}.sats li:nth-child(7){--i:6}.sats li:nth-child(8){--i:7}
 .sats li:nth-child(2n){border-color:rgba(34,211,238,.7)}.sats li:nth-child(4n){border-color:rgba(52,211,153,.7)}

@@ -332,7 +332,7 @@ input.addEventListener('keydown', e => {
   fit(); addEventListener('resize', fit);
 
   // Behaviour
-  const S = { lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
+  const S = { act: 0, lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
   let hover = false, awakeUntil = 0, wink = -9e9, talkUntil = 0, nextBlink = 0, blinkAt = -9e9, nextShow = 0, li = -1, mx = early && early[0], my = early && early[1], visible = true, sayT, last = 0;
   const lines = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
   const say = () => { li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); };
@@ -355,17 +355,24 @@ input.addEventListener('keydown', e => {
     const b = host.getBoundingClientRect(), idle = mx === null;
     const gx = idle ? Math.sin(t / 1300) * 0.6 : clamp((mx - b.left - b.width / 2) / (b.width * 0.75)), gy = idle ? Math.sin(t / 1900) * 0.35 : clamp((my - b.top - b.height * 0.42) / (b.height * 0.75));
     for (let q = 0, n = Math.ceil(dt / 0.016), h = dt / n; q < n; q++) { S.v += ((awake ? 1 : 0) - S.lift) * 130 * h - S.v * 13 * h; S.lift += S.v * h; }
-    S.gx += (gx - S.gx) * e(11); S.gy += (gy - S.gy) * e(11);
     const sway = Math.sin(t / 1700) * 0.16, talking = t < talkUntil, wk = t - wink < 600;
-    S.rx += (clamp(gx * 0.95 + sway) - S.rx) * e(4); S.ry += (clamp(gy * 0.8 + Math.sin(t / 2300) * 0.12 + (talking ? Math.sin(t / 130) * 0.1 : 0)) - S.ry) * e(4);
-    S.roll += (Math.sin(t / 2100) * 0.022 + S.rx * 0.03 + (wk ? 0.07 : 0) - S.roll) * e(5);
-    S.smile += ((wk ? 1.2 : awake ? 0.75 : 0.12) - S.smile) * e(6);
+    // At rest the head eases back to the photo's own pose, then the canvas fades out so the original photo shows
+    const live = awake || talking || t - wink < 1200;
+    S.act += ((live ? 1 : 0) - S.act) * e(live ? 9 : 2.2);
+    const a = S.act;
+    S.gx += (gx - S.gx) * e(11); S.gy += (gy - S.gy) * e(11);
+    S.rx += (a * clamp(gx * 0.95 + sway) - S.rx) * e(4); S.ry += (a * clamp(gy * 0.8 + Math.sin(t / 2300) * 0.12 + (talking ? Math.sin(t / 130) * 0.1 : 0)) - S.ry) * e(4);
+    S.roll += (a * (Math.sin(t / 2100) * 0.022 + S.rx * 0.03 + (wk ? 0.07 : 0)) - S.roll) * e(5);
+    S.smile += ((wk ? 1.2 : awake ? 0.75 : 0.12 * a) - S.smile) * e(6);
     S.brow += ((awake ? -S.gy * 0.7 + (wk || (talking && Math.sin(t / 260) > 0.4) ? 0.8 : 0) : 0) - S.brow) * e(9);
     S.talk += ((talking ? 0.25 + 0.75 * Math.abs(Math.sin(t / 88) * Math.sin(t / 143 + 1)) : 0) - S.talk) * e(20);
     if (t > nextBlink) { blinkAt = t; nextBlink = t + 1900 + Math.random() * 2800; }
     const bp = (t - blinkAt) / 180, bl = bp < 1 ? Math.sin(Math.PI * bp) : 0;
     S.b1 += ((wk ? 1 : 0) - S.b1) * e(22);
     const lift = Math.max(0, Math.min(1.12, S.lift));
+    const op = Math.min(1, Math.max(0, (a - 0.04) * 5, lift * 20));
+    cv.style.opacity = op.toFixed(3);
+    if (!op) return;
 
     if (lift > 0.02) {
       cg.setTransform(1, 0, 0, 1, 0, 0); cg.clearRect(0, 0, comp.width, comp.height); cg.setTransform(1, 0, 0, 1, -44 * u, -34 * u);
@@ -374,7 +381,7 @@ input.addEventListener('keydown', e => {
     }
     gl.uniform1f(un.lift, lift);
     gl.uniform2f(un.rot, S.rx, S.ry); gl.uniform2f(un.view, 65.5, 48); gl.uniform1f(un.zoom, 84);
-    gl.uniform1f(un.roll, S.roll); gl.uniform1f(un.smile, S.smile); gl.uniform1f(un.talk, S.talk); gl.uniform1f(un.breath, Math.sin(t / 1300) * 0.5);
+    gl.uniform1f(un.roll, S.roll); gl.uniform1f(un.smile, S.smile); gl.uniform1f(un.talk, S.talk); gl.uniform1f(un.breath, Math.sin(t / 1300) * 0.5 * a);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
   requestAnimationFrame(draw);
