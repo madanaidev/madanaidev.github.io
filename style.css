@@ -261,3 +261,5 @@ dialog .ico{width:5.5rem;height:5.5rem;margin:0 auto 1rem}dialog h3{font-size:1.
 @media (max-width:60rem){.hero{grid-template-columns:minmax(0,1fr)}.orbit{order:-1;width:min(100%,27rem)}}
 @media (max-width:46rem){#rain{inset:0;width:100%;height:100%}.hero{padding-top:.5rem}.sats li{font-size:.78rem;padding:.28rem .6rem}.bubble{left:auto;right:0;top:10%}.strip{justify-content:flex-start}.p-setu .plogo{width:3.4rem;height:3.4rem}}
 .stage .dock{order:-1}
+#sheet-links{justify-content:center}#sheet-links:empty{display:none}
+.rlinks{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin-top:.6rem}.rlinks a{color:#a5f3fc;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}.rlinks a:hover{color:#fff}

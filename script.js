@@ -66,6 +66,11 @@ items.forEach(li => $('button', li).addEventListener('click', () => {
   $('#sheet-title').textContent = $('b', li).textContent;
   $('#sheet-text').textContent = $('.info p', li).textContent;
   $('#sheet-tags').textContent = $('.info span', li).textContent;
+  $('#sheet-links').replaceChildren(...(li.dataset.links ? li.dataset.links.split(';') : []).map(x => {
+    const [label, url] = x.split('|'), a = document.createElement('a');
+    a.className = 'btn sm'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label;
+    return a;
+  }));
   sheet.showModal();
 }));
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
