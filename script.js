@@ -335,8 +335,35 @@ input.addEventListener('keydown', e => {
   const S = { act: 0, lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
   let hover = false, awakeUntil = 0, wink = -9e9, talkUntil = 0, nextBlink = 0, blinkAt = -9e9, nextShow = 0, li = -1, mx = early && early[0], my = early && early[1], visible = true, sayT, last = 0;
   const lines = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
-  const say = () => { li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); };
-  host.addEventListener('click', () => { const t = performance.now(); awakeUntil = t + 4500; wink = t; say(); });
+  // Voice: the browser's own speech reads each line while the mouth moves. Browsers allow sound only after
+  // the visitor taps, so it starts on the first tap on the face or the speaker button, and the button mutes it.
+  const vbtn = $('#voice'), synth = window.speechSynthesis;
+  let voiceOn = localStorage.getItem('voice') !== 'off', unlocked = false;
+  const pick = () => {
+    const en = synth.getVoices().filter(v => /^en/i.test(v.lang));
+    const male = /rishi|ravi|prabhat|daniel|david|alex|aaron|arthur|guy|male/i;
+    return en.find(v => /en.IN/i.test(v.lang) && male.test(v.name)) || en.find(v => male.test(v.name)) || en.find(v => /en.IN/i.test(v.lang)) || en[0] || null;
+  };
+  const voiceUI = () => { const on = unlocked && voiceOn, l = on ? 'Turn off voice' : 'Turn on voice'; vbtn.setAttribute('aria-pressed', on); vbtn.setAttribute('aria-label', l); vbtn.title = l; };
+  const speak = text => {
+    if (!synth || !unlocked || !voiceOn) return;
+    synth.cancel();
+    const ut = new SpeechSynthesisUtterance(text.replace(/’/g, "'"));
+    const v = pick(); if (v) { ut.voice = v; ut.lang = v.lang; }
+    ut.rate = 1; ut.pitch = 0.95;
+    ut.onstart = () => { talkUntil = performance.now() + 8000; };
+    ut.onend = ut.onerror = () => { talkUntil = Math.min(talkUntil, performance.now() + 60); };
+    synth.speak(ut);
+  };
+  if (synth) { vbtn.hidden = false; synth.getVoices(); voiceUI(); }
+  let saidAt = -9e9;
+  const say = () => { if (performance.now() - saidAt < 600) return; saidAt = performance.now(); li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); speak(lines[li]); };
+  host.addEventListener('click', () => { const t = performance.now(); unlocked = true; voiceUI(); awakeUntil = t + 4500; wink = t; say(); });
+  vbtn.addEventListener('click', () => {
+    const on = unlocked && voiceOn; unlocked = true; voiceOn = !on;
+    localStorage.setItem('voice', voiceOn ? 'on' : 'off'); voiceUI();
+    if (voiceOn) { const t = performance.now(); awakeUntil = t + 4500; say(); } else synth.cancel();
+  });
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mx = e.clientX; my = e.clientY; } }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { mx = null; });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
