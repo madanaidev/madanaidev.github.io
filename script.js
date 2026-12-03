@@ -288,7 +288,8 @@ input.addEventListener('keydown', e => {
   vec4 glass(vec2 q){float k=1.+lift*.03,a=.02*lift;vec2 d=q-vec2(66.,46.-21.5*lift);d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;d/=vec2(k,k*(1.-.1*lift));vec2 s=(d+vec2(66.,46.))/132.;return texture2D(gls,s);}
   vec3 face(vec2 q){vec3 c=texture2D(tex,clamp(q/132.,0.,1.)).rgb;
     vec2 e=(q-vec2(44.,34.))/vec2(46.,24.);if(lift>.02&&e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.){vec4 p=texture2D(eye,e);c=c*(1.-p.a)+p.rgb;}
-    c*=1.-.3*smoothstep(.05,.4,lift)*glass(q-vec2(0.,1.2)).a;vec4 s=glass(q);return mix(c,s.rgb,s.a);}
+    float sh=.25*(glass(q-vec2(0.,1.4)).a+glass(q-vec2(.9,1.)).a+glass(q-vec2(-.9,1.)).a+glass(q-vec2(0.,2.2)).a);
+    c*=1.-.2*smoothstep(.05,.4,lift)*sh;vec4 s=glass(q);return c*(1.-s.a)+s.rgb;}
   void main(){
     vec2 q=view+(v-.5)*zoom;                       // photo units
     q.y-=breath*smoothstep(70.,110.,q.y);
@@ -297,16 +298,19 @@ input.addEventListener('keydown', e => {
     vec2 nk=vec2(66.,88.);vec2 d=q-nk;float a=-roll*head;q=nk+mat2(cos(a),-sin(a),sin(a),cos(a))*d;
     float depth=.55*head+.75*g((q-vec2(66.,48.))/vec2(17.,24.))+.35*g((q-vec2(66.5,53.))/vec2(5.,7.));
     q-=rot*depth*vec2(3.1,2.5)*head;
-    // Talking: the jaw drops below the lip line
-    float lip=65.3+.03*(q.x-67.)*-1.,px=max(0.,1.-pow((q.x-67.)/7.6,2.)),jw=exp(-pow((q.x-67.)/15.,2.));
-    float gap=talk*3.1*px,ml=0.;vec3 mouth=vec3(.16,.05,.05);
-    if(q.y>lip){
-      if(q.y<lip+gap){ml=smoothstep(0.,.5,q.y-lip)*smoothstep(0.,.5,lip+gap-q.y);mouth=mix(vec3(.93,.9,.86),mouth,smoothstep(.2,.75,(q.y-lip)/max(talk*2.2,.2)));mouth*=.55+.45*px;}
-      float s=1.-smoothstep(lip+8.,lip+30.,q.y);q.y-=talk*3.1*mix(jw*.75,px,g(vec2((q.x-67.)/9.,(q.y-lip)/4.)))*s;
-      if(ml>0.)q.y=lip;
+    // Talking: the lower lip drops and opens a soft, lens-shaped mouth. The opening and the pull on the
+    // lower lip both fade to zero at the corners, so nothing outside the mouth is ever stretched or torn.
+    float mx=(q.x-66.)/6.,px=max(0.,1.-mx*mx);px*=px;
+    float lip=62.9-.12*(q.x-66.),open=talk*2.1*px,dy=q.y-lip,ml=0.;vec3 mouth=vec3(.13,.045,.04);
+    if(dy>0.&&open>.01){
+      if(dy<open){
+        ml=smoothstep(0.,.55,dy)*smoothstep(0.,.55,open-dy)*smoothstep(0.,.3,px);
+        mouth=mix(vec3(.4,.33,.3),mouth,smoothstep(0.,.45,dy/open))*(.6+.4*px);
+        q.y=lip;
+      } else q.y-=open*(1.-smoothstep(0.,20.,dy-open));
     }
     // Smile: corners go out and up, cheeks lift
-    vec2 l=(q-vec2(59.3,65.4))/vec2(6.5,5.5),r=(q-vec2(74.7,64.4))/vec2(6.5,5.5);
+    vec2 l=(q-vec2(60.6,63.8))/vec2(5.5,4.5),r=(q-vec2(71.4,62.4))/vec2(5.5,4.5);
     q-=smile*(vec2(-1.5,-2.1)*g(l)+vec2(1.5,-2.1)*g(r));
     q-=smile*vec2(0.,-.7)*(g((q-vec2(53.,56.))/vec2(6.,4.))+g((q-vec2(79.,55.))/vec2(6.,4.)));
     vec3 c=face(q);
@@ -315,6 +319,7 @@ input.addEventListener('keydown', e => {
   gl.linkProgram(pr); gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   const texs = ['tex', 'gls', 'eye'].map((n, i) => {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -322,7 +327,6 @@ input.addEventListener('keydown', e => {
     if (i < 2) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i ? spec : base);
     return t;
   });
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   const un = Object.fromEntries(['rot', 'view', 'roll', 'smile', 'talk', 'breath', 'zoom', 'lift'].map(n => [n, gl.getUniformLocation(pr, n)]));
   const fit = () => { const s = Math.round(host.clientWidth * Math.min(2, devicePixelRatio || 1)); cv.width = cv.height = s; gl.viewport(0, 0, s, s); };
   fit(); addEventListener('resize', fit);
