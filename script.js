@@ -334,44 +334,72 @@ input.addEventListener('keydown', e => {
   // Behaviour
   const S = { act: 0, lift: 0, v: 0, gx: 0, gy: 0, rx: 0, ry: 0, roll: 0, smile: 0, brow: 0, talk: 0, b1: 0 };
   let hover = false, awakeUntil = 0, wink = -9e9, talkUntil = 0, nextBlink = 0, blinkAt = -9e9, nextShow = 0, li = -1, mx = early && early[0], my = early && early[1], visible = true, sayT, last = 0;
-  const lines = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
-  // Voice: the browser's own speech reads each line while the mouth moves. It tries to speak straight away;
-  // browsers that block sound until the visitor interacts get it on the first click, tap or key press anywhere.
-  let saidAt = -9e9;
-  const vbtn = $('#voice'), synth = window.speechSynthesis;
-  let voiceOn = localStorage.getItem('voice') !== 'off', spoke = false;
-  const pick = () => {
-    const en = synth.getVoices().filter(v => /^en/i.test(v.lang));
-    const male = /rishi|ravi|prabhat|daniel|david|alex|aaron|arthur|guy|male/i;
-    return en.find(v => /en.IN/i.test(v.lang) && male.test(v.name)) || en.find(v => male.test(v.name)) || en.find(v => /en.IN/i.test(v.lang)) || en[0] || null;
+  // Voice: Madan's own recordings (audio/*.mp3). The portrait plays a greeting and then the intro clips, once each
+  // per visit; resting the pointer on a section for a second plays that section's clip once. Further down the page a
+  // small face in the corner speaks instead. Browsers that block sound until the visitor interacts get it on the
+  // first click, tap or key press anywhere. The mouth follows the loudness of the recording.
+  const HERO = [['hello-' + (Math.random() < 0.5 ? 'a' : 'b'), 'Hi, I’m Madan! Welcome to my portfolio.'], ['top-a', 'I build AI agents that ship software, and the apps they run on.'], ['top-b', 'Over ten years in iOS and full-stack, now building multi-agent AI.']];
+  const SECTIONS = { adlc: [['adlc-b', 'My agents review requirements, create Jira tickets, write the code, and test it.']] };
+  const QUIET = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
+  const vbtn = $('#voice'), mini = $('#mini'), mbub = $('#mini-bubble'), audio = new Audio();
+  audio.preload = 'none';
+  let voiceOn = localStorage.getItem('voice') !== 'off', spoke = false, clipOn = false, pending = null, ac = null, an = null, buf = null, heroQ = HERO.slice(), saidAt = -9e9;
+  const played = {};
+  const voiceUI = () => { const l = voiceOn ? 'Turn off voice' : 'Turn on voice'; vbtn.setAttribute('aria-pressed', voiceOn); vbtn.setAttribute('aria-label', l); vbtn.title = l; };
+  vbtn.hidden = false; voiceUI();
+  const level = () => { if (!an) return -1; an.getFloatTimeDomainData(buf); let r = 0; for (const x of buf) r += x * x; return Math.sqrt(r / buf.length); };
+  const unlockAudio = () => {
+    if (ac || !window.AudioContext) return;
+    try { ac = new AudioContext(); an = ac.createAnalyser(); an.fftSize = 1024; buf = new Float32Array(an.fftSize); ac.createMediaElementSource(audio).connect(an); an.connect(ac.destination); } catch (e) { ac = null; an = null; }
   };
-  const voiceUI = () => { const on = voiceOn, l = on ? 'Turn off voice' : 'Turn on voice'; vbtn.setAttribute('aria-pressed', on); vbtn.setAttribute('aria-label', l); vbtn.title = l; };
-  const speak = text => {
-    if (!synth || !voiceOn) return;
-    synth.cancel();
-    const ut = new SpeechSynthesisUtterance(text.replace(/’/g, "'"));
-    const v = pick(); if (v) { ut.voice = v; ut.lang = v.lang; }
-    ut.rate = 1; ut.pitch = 0.95;
-    ut.onstart = () => { spoke = true; talkUntil = performance.now() + 8000; };
-    ut.onend = ut.onerror = () => { talkUntil = Math.min(talkUntil, performance.now() + 60); };
-    synth.speak(ut);
+  const bubbleOn = (text, ms) => { bubble.textContent = text; bubble.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), ms); };
+  const stopClip = () => { audio.pause(); clipOn = false; talkUntil = Math.min(talkUntil, performance.now() + 60); mini.classList.remove('show'); bubble.classList.remove('show'); };
+  // Plays one clip; the big portrait speaks it while on screen, the corner face takes over when it is not
+  const playClip = ([file, text]) => {
+    if (!voiceOn) return;
+    if (ac && ac.state === 'suspended') ac.resume();
+    audio.src = 'audio/' + file + '.mp3';
+    audio.onended = audio.onerror = stopClip;
+    audio.play().then(() => {
+      clipOn = true; spoke = true; pending = null; talkUntil = performance.now() + 120000;
+      awakeUntil = performance.now() + 2000; bubbleOn(text, 600000); mbub.textContent = text;
+    }, () => { pending = [file, text]; if (visible) { bubbleOn(text, 2600); talkUntil = performance.now() + 420 + text.length * 40; } });
   };
-  if (synth) {
-    vbtn.hidden = false; synth.getVoices(); voiceUI();
-    const first = e => {
-      ['pointerdown', 'keydown'].forEach(n => removeEventListener(n, first, true));
-      if (spoke || !voiceOn || e.target.closest('#voice')) return;
-      setTimeout(() => { if (!spoke && !synth.speaking) { awakeUntil = performance.now() + 4500; saidAt = -9e9; li = -1; say(); } }, 0);
-    };
-    ['pointerdown', 'keydown'].forEach(n => addEventListener(n, first, true));
-  }
-  const say = () => { if (performance.now() - saidAt < 600) return; saidAt = performance.now(); li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('show'); talkUntil = performance.now() + 420 + lines[li].length * 62; clearTimeout(sayT); sayT = setTimeout(() => bubble.classList.remove('show'), 2600); speak(lines[li]); };
-  host.addEventListener('click', () => { const t = performance.now(); awakeUntil = t + 4500; wink = t; say(); });
+  const say = (byTap) => {
+    const t = performance.now(); if (t - saidAt < 600 || clipOn) return; saidAt = t;
+    if (voiceOn && heroQ.length) return playClip(heroQ.shift());
+    if (voiceOn && byTap) return playClip(HERO[Math.floor(Math.random() * HERO.length)]);
+    li = (li + 1) % QUIET.length; bubbleOn(QUIET[li], 2600);
+  };
+  const first = e => {
+    ['pointerdown', 'keydown'].forEach(n => removeEventListener(n, first, true));
+    unlockAudio();
+    if (!voiceOn || e.target.closest('#voice')) return;
+    setTimeout(() => { if (pending) playClip(pending); else if (!spoke && !clipOn) { awakeUntil = performance.now() + 4500; saidAt = -9e9; say(); } }, 0);
+  };
+  ['pointerdown', 'keydown'].forEach(n => addEventListener(n, first, true));
+  host.addEventListener('click', () => { const t = performance.now(); awakeUntil = t + 4500; wink = t; say(true); });
   vbtn.addEventListener('click', () => {
-    voiceOn = !voiceOn;
+    unlockAudio(); voiceOn = !voiceOn;
     localStorage.setItem('voice', voiceOn ? 'on' : 'off'); voiceUI();
-    if (voiceOn) { const t = performance.now(); awakeUntil = t + 4500; say(); } else synth.cancel();
+    if (voiceOn) { awakeUntil = performance.now() + 4500; saidAt = -9e9; say(true); } else stopClip();
   });
+  $('#mini-stop').addEventListener('click', stopClip);
+  // Section clips: the pointer rests on a section (or, on touch screens, the section fills most of the screen)
+  let secAt = null, secSince = 0;
+  const setSec = id => { if (id !== secAt) { secAt = id; secSince = performance.now(); } };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { const sec = e.target.closest && e.target.closest('section[id]'); setSec(sec && sec.id); } }, { passive: true });
+  if (matchMedia('(hover: none)').matches) {
+    const vis = new Map();
+    const io = new IntersectionObserver(es => { es.forEach(x => vis.set(x.target.id, x.intersectionRatio)); let best = null, r = 0.55; vis.forEach((v, k) => { if (v > r) { r = v; best = k; } }); setSec(best); }, { threshold: [0, 0.3, 0.55, 0.8, 1] });
+    Object.keys(SECTIONS).forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+  const sectionTick = t => {
+    if (!voiceOn || clipOn || !secAt || played[secAt] || !SECTIONS[secAt] || t - secSince < 1000) return;
+    if (!spoke && !pending) return;   // the greeting comes first
+    const list = SECTIONS[secAt]; played[secAt] = true;
+    playClip(list[Math.floor(Math.random() * list.length)]);
+  };
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { mx = e.clientX; my = e.clientY; } }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { mx = null; });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
@@ -379,10 +407,15 @@ input.addEventListener('keydown', e => {
   const clamp = v => Math.max(-1, Math.min(1, v));
   const draw = t => {
     requestAnimationFrame(draw);
+    sectionTick(t);
+    const lv = clipOn ? level() : -1;
+    mini.classList.toggle('show', clipOn && !visible);
+    if (clipOn && !visible) mini.style.setProperty('--lv', lv < 0 ? (0.4 + 0.4 * Math.sin(t / 90)).toFixed(2) : Math.min(1, Math.max(0, (lv - 0.02) * 7)).toFixed(2));
     if (!visible) { last = t; return; }
+    if (clipOn) awakeUntil = Math.max(awakeUntil, t + 1500);
     const dt = Math.min(0.25, (t - last) / 1000) || 0.016; last = t;
     // On its own, the face looks up and speaks every few seconds
-    if (t > nextShow) { nextShow = t + 13000; if (!hover) { awakeUntil = t + 5200; say(); } }
+    if (t > nextShow) { nextShow = t + 13000; if (!hover && !clipOn) { awakeUntil = t + 5200; say(); } }
     // Hover is read from the pointer position each frame, so it works even if the pointer was already there
     const hb = host.getBoundingClientRect(), over = mx !== null && Math.hypot(mx - hb.left - hb.width / 2, my - hb.top - hb.height / 2) < hb.width / 2;
     if (over && !hover) { hover = true; say(); } else if (!over && hover) { hover = false; awakeUntil = Math.max(awakeUntil, t + 900); }
@@ -400,7 +433,7 @@ input.addEventListener('keydown', e => {
     S.roll += (a * (Math.sin(t / 2100) * 0.022 + S.rx * 0.03 + (wk ? 0.07 : 0)) - S.roll) * e(5);
     S.smile += ((wk ? 1.2 : awake ? 0.75 : 0.12 * a) - S.smile) * e(6);
     S.brow += ((awake ? -S.gy * 0.7 + (wk || (talking && Math.sin(t / 260) > 0.4) ? 0.8 : 0) : 0) - S.brow) * e(9);
-    S.talk += ((talking ? 0.25 + 0.75 * Math.abs(Math.sin(t / 88) * Math.sin(t / 143 + 1)) : 0) - S.talk) * e(20);
+    S.talk += ((clipOn && lv >= 0 ? Math.min(1, Math.max(0, (lv - 0.02) * 7)) : talking ? 0.25 + 0.75 * Math.abs(Math.sin(t / 88) * Math.sin(t / 143 + 1)) : 0) - S.talk) * e(20);
     if (t > nextBlink) { blinkAt = t; nextBlink = t + 1900 + Math.random() * 2800; }
     const bp = (t - blinkAt) / 180, bl = bp < 1 ? Math.sin(Math.PI * bp) : 0;
     S.b1 += ((wk ? 1 : 0) - S.b1) * e(22);
