@@ -339,7 +339,7 @@ input.addEventListener('keydown', e => {
   // small face in the corner speaks instead. Browsers that block sound until the visitor interacts get it on the
   // first click, tap or key press anywhere. The mouth follows the loudness of the recording.
   const HERO = [['hello-' + (Math.random() < 0.5 ? 'a' : 'b'), 'Hi, I’m Madan! Welcome to my portfolio.'], ['top-a', 'I build AI agents that ship software, and the apps they run on.'], ['top-b', 'Over ten years in iOS and full-stack, now building multi-agent AI.']];
-  const SECTIONS = { adlc: [['adlc-b', 'My agents review requirements, create Jira tickets, write the code, and test it.']] };
+  const SECTIONS = { adlc: [['adlc-a', 'This is my agentic development life cycle. Press Run and watch the agents take a requirement all the way to tested code.'], ['adlc-b', 'My agents review requirements, create Jira tickets, write the code, and test it.']] };
   const QUIET = ['Hi, I’m Madan!', 'Nice to meet you', 'I build AI agents', 'Let’s build something'];
   const vbtn = $('#voice'), mini = $('#mini'), mbub = $('#mini-bubble'), audio = new Audio();
   audio.preload = 'none';
