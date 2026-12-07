@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build notes | Madan Kumawat</title>
+<meta name="description" content="Daily posts on AI agents, iOS, full-stack engineering and technical leadership by Madan Kumawat.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build notes | Madan Kumawat">
+<meta property="og:description" content="Daily posts on AI agents, iOS, full-stack engineering and technical leadership by Madan Kumawat.">
+<meta property="og:image" content="https://madanaidev.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../blog/blog.css?v=1">
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../"><img src="../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../">Portfolio</a><a href="../blog/">Blog</a><a class="cta" href="../#contact">Contact</a></nav>
+</header>
+<main class="index">
+  <h1>Build notes</h1>
+  <p class="lead">One post a day on what I build and how: AI agents, iOS, full-stack and leading delivery. The same notes go out on <a href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  <div class="chips" role="group" aria-label="Filter by topic"><button type="button" class="on" data-tag="">All</button></div>
+  <ul class="cards" id="cards"><li class="empty">The first post arrives soon.</li></ul>
+</main>
+<script>
+document.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chips button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#cards li[data-tags]').forEach(li => { li.hidden = !!b.dataset.tag && !li.dataset.tags.split('|').includes(b.dataset.tag); });
+}));
+</script>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
