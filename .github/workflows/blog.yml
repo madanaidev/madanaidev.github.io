@@ -1,0 +1,48 @@
+# Publishes the day's blog post every evening at 7:00 PM India time (13:30 UTC), half an hour before the
+# matching LinkedIn post is scheduled. Posts live in content/posts; tools/blog.py publishes those whose day
+# has come, then this workflow commits the result and asks GitHub Pages to rebuild.
+name: Publish blog
+
+on:
+  schedule:
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publish-blog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the blog for today
+        run: python3 tools/blog.py
+      - name: Commit and push if anything changed
+        id: commit
+        run: |
+          git add blog sitemap.xml
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new to publish today."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish blog post for $(TZ=Asia/Kolkata date +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Ask GitHub Pages to rebuild
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
