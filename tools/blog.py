@@ -179,8 +179,9 @@ def build(posts, until):
         (d / 'index.html').write_text(page(p['title'] + ' | Madan Kumawat', p['summary'], url, img, body, f'<script type="application/ld+json">{ld}</script>\n', depth=2), encoding='utf-8')
     # Index, newest first
     cards = []
-    for p in reversed(live):
-        cards.append(f'''<li data-tags="{html.escape('|'.join(p["tags"]))}"><a href="{p["slug"]}/"><img src="img/{p["slug"]}.jpg" width="1080" height="1350" alt="" loading="lazy"><div><p class="meta">Day {p["day"]} · {fmt_date(p["date"])} · {read_minutes(p)} min</p><h2>{html.escape(p["title"])}</h2><p>{html.escape(p["summary"])}</p></div></a></li>''')
+    for i, p in enumerate(reversed(live)):
+        load = 'loading="eager" fetchpriority="high"' if i < 2 else 'loading="lazy"'
+        cards.append(f'''<li data-tags="{html.escape('|'.join(p["tags"]))}"><a href="{p["slug"]}/"><img src="img/{p["slug"]}.jpg" width="1080" height="1350" alt="" {load}><div><p class="meta">Day {p["day"]} · {fmt_date(p["date"])} · {read_minutes(p)} min</p><h2>{html.escape(p["title"])}</h2><p>{html.escape(p["summary"])}</p></div></a></li>''')
     # Filter chips for the most-used topics only; every tag still shows on its post
     from collections import Counter
     count = Counter(t for p in live for t in p['tags'])
@@ -203,7 +204,7 @@ document.querySelectorAll('.chips button').forEach(b => b.addEventListener('clic
     items = ''.join(f'<item><title>{html.escape(p["title"])}</title><link>{SITE}/blog/{p["slug"]}/</link><guid>{SITE}/blog/{p["slug"]}/</guid><pubDate>{dt.datetime.combine(p["date"], dt.time(19, 30), IST).strftime("%a, %d %b %Y %H:%M:%S %z")}</pubDate><description>{html.escape(p["summary"])}</description></item>' for p in reversed(live))
     (OUT / 'feed.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Madan Kumawat: Build notes</title><link>{SITE}/blog/</link><description>Daily posts on AI agents, iOS and full-stack engineering.</description>{items}</channel></rss>\n', encoding='utf-8')
     # Sitemap
-    urls = [(SITE + '/', until), (SITE + '/resume.html', until), (SITE + '/blog/', until)] + [(f'{SITE}/blog/{p["slug"]}/', p['date']) for p in live]
+    urls = [(SITE + '/', until), (SITE + '/resume.html', until), (SITE + '/Madan_Kumawat_Resume.pdf', until), (SITE + '/blog/', until)] + [(f'{SITE}/blog/{p["slug"]}/', p['date']) for p in live]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{d.isoformat()}</lastmod></url>\n' for u, d in urls) + '</urlset>\n', encoding='utf-8')
     return live
 

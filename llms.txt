@@ -1,0 +1,28 @@
+# Madan Kumawat: Senior iOS and Full-Stack Developer, Technical Lead, AI Agent Systems
+
+> 10+ years shipping production native iOS (Swift, SwiftUI), Flutter, React Native, Python/FastAPI and multi-agent AI systems. Based in Jaipur, India. Available immediately for full-time remote Tech Lead roles (iOS/AI) and engineering consulting sprints.
+
+## Key links
+- [Portfolio](https://madanaidev.github.io/)
+- [Web resume](https://madanaidev.github.io/resume.html)
+- [PDF resume](https://madanaidev.github.io/Madan_Kumawat_Resume.pdf)
+- [Build notes blog](https://madanaidev.github.io/blog/): daily posts on AI agents, iOS and full-stack engineering
+- [Blog RSS feed](https://madanaidev.github.io/blog/feed.xml)
+- [GitHub](https://github.com/madanaidev)
+- [LinkedIn](https://www.linkedin.com/in/madankumawat/)
+- [Verified badges on Credly](https://www.credly.com/users/madan-kumawat/badges/credly)
+
+## Open source
+- [ios-adlc-plugin](https://github.com/madanaidev/ios-adlc-plugin): agentic development life cycle that turns a Figma design into a tested, reviewed pull request (MIT)
+- [SmartiOS26Keyboard](https://github.com/madanaidev/SmartiOS26Keyboard): automatic keyboard management for iOS 26+ (MIT)
+- [SmartImageView](https://github.com/madanaidev/SmartImageView) and [SmartImageViewAndroid](https://github.com/madanaidev/SmartImageViewAndroid): pinch-to-zoom images for SwiftUI/UIKit and Jetpack Compose (MIT)
+
+## Core expertise
+- Native iOS: Swift, SwiftUI, Objective-C, Swift Concurrency, CallKit/PushKit, StoreKit, Fastlane CI/CD
+- Cross-platform mobile: Flutter, React Native, Jetpack Compose
+- AI engineering: multi-agent ADLC, MCP, RAG, vector search, local LLMs, Python, FastAPI
+- Leadership: technical lead, code review, mentoring, sprint planning
+
+## Contact
+- Email: swtumadan@gmail.com
+- Location: Jaipur, India (open to remote)
