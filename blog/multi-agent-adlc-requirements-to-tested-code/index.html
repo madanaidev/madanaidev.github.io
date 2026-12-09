@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I built a team of AI agents that takes a requirement to tested code | Madan Kumawat</title>
+<meta name="description" content="An architect, a coder, a reviewer and a QA agent, each with one job. How the orchestration works, why RAG and MCP matter, and what I learned building it alone.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/multi-agent-adlc-requirements-to-tested-code/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/multi-agent-adlc-requirements-to-tested-code/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I built a team of AI agents that takes a requirement to tested code | Madan Kumawat">
+<meta property="og:description" content="An architect, a coder, a reviewer and a QA agent, each with one job. How the orchestration works, why RAG and MCP matter, and what I learned building it alone.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/multi-agent-adlc-requirements-to-tested-code.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How I built a team of AI agents that takes a requirement to tested code", "description": "An architect, a coder, a reviewer and a QA agent, each with one job. How the orchestration works, why RAG and MCP matter, and what I learned building it alone.", "image": "https://madanaidev.github.io/blog/img/multi-agent-adlc-requirements-to-tested-code.jpg", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/multi-agent-adlc-requirements-to-tested-code/", "keywords": "AI Agents, Multi-Agent Systems, Architecture"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 2 · <time datetime="2026-12-09">9 December 2026</time> · 2 min read</p>
+  <h1>How I built a team of AI agents that takes a requirement to tested code</h1>
+  <p class="tags"><span>AI Agents</span><span>Multi-Agent Systems</span><span>Architecture</span></p>
+  <img class="poster" src="../img/multi-agent-adlc-requirements-to-tested-code.jpg" width="1080" height="1350" alt="Poster: How I built a team of AI agents that takes a requirement to tested code">
+  <div class="prose">
+<p>One AI model doing everything is like one engineer doing every job on a team. It works on small tasks, then falls apart.</p>
+<p>At work I designed and built, as the sole developer, a multi-agent orchestration that takes a project from requirements to tested code. It earned our team the AI Innovation Excellence award at Matellio. Here's how it's put together.</p>
+<h2>One agent, one responsibility</h2>
+<ul><li>Architect agent: reads the requirement and designs the schema and API contracts.</li><li>Coder agent: writes the full-stack implementation against those contracts.</li><li>Reviewer agent: runs static analysis and looks for vulnerabilities before anything moves on.</li><li>QA agent: writes the test cases and the mock data to run them.</li></ul>
+<p>Small, focused agents are easier to prompt, easier to test and much easier to debug. When something goes wrong, you know which agent to look at.</p>
+<h2>The flow</h2>
+<ol><li>The agents review the requirement and flag anything unclear.</li><li>They create Jira tickets for the work.</li><li>They open a branch and pick up a ticket.</li><li>Each ticket goes through V-model development: every requirement on the left side has a matching test on the right.</li><li>The ticket is done only when its full test cases pass.</li></ol>
+<h2>Why RAG and MCP are not optional</h2>
+<p>An agent that guesses your API is worse than no agent. RAG (retrieval-augmented generation) grounds every agent in the real API contracts, documentation and existing code of the project, so it writes against what exists, not what sounds plausible.</p>
+<p>MCP (Model Context Protocol) gives the agents controlled access to files, databases and external APIs. Instead of pasting context into a prompt, the agent asks for exactly what it needs.</p>
+<h2>What I learned</h2>
+<ul><li>Orchestration is the product. The models are interchangeable; the hand-offs between agents are where quality is won or lost.</li><li>Define "done" as evidence, such as passing tests, never as the agent saying it's done.</li><li>Keep a human checkpoint where it matters: requirements and the final review.</li><li>Start with one workflow end to end before adding more agents.</li></ul>
+<p>Building this alone taught me more about software delivery than any single app I've shipped, because you have to make every unwritten rule of a good team explicit.</p>
+<p>If you're building with agents: do you use one big agent, or a team of small ones?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/multi-agent-adlc-requirements-to-tested-code/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../mobile-adlc-plugin-figma-to-tested-pr/"><small>Previous</small>I open-sourced an agent that turns a Figma design into a tested pull request</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>

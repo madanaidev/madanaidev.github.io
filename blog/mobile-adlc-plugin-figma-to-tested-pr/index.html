@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I open-sourced an agent that turns a Figma design into a tested pull request | Madan Kumawat</title>
+<meta name="description" content="The Mobile ADLC plugin takes a Figma design through requirements, Jira stories, code, tests and review, and ends in a draft PR. Here is how it works and why evidence matters more than claims.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/mobile-adlc-plugin-figma-to-tested-pr/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/mobile-adlc-plugin-figma-to-tested-pr/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I open-sourced an agent that turns a Figma design into a tested pull request | Madan Kumawat">
+<meta property="og:description" content="The Mobile ADLC plugin takes a Figma design through requirements, Jira stories, code, tests and review, and ends in a draft PR. Here is how it works and why evidence matters more than claims.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/mobile-adlc-plugin-figma-to-tested-pr.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "I open-sourced an agent that turns a Figma design into a tested pull request", "description": "The Mobile ADLC plugin takes a Figma design through requirements, Jira stories, code, tests and review, and ends in a draft PR. Here is how it works and why evidence matters more than claims.", "image": "https://madanaidev.github.io/blog/img/mobile-adlc-plugin-figma-to-tested-pr.jpg", "datePublished": "2026-12-08", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/mobile-adlc-plugin-figma-to-tested-pr/", "keywords": "Open Source, AI Agents, iOS, Developer Tools"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 1 · <time datetime="2026-12-08">8 December 2026</time> · 2 min read</p>
+  <h1>I open-sourced an agent that turns a Figma design into a tested pull request</h1>
+  <p class="tags"><span>Open Source</span><span>AI Agents</span><span>iOS</span><span>Developer Tools</span></p>
+  <img class="poster" src="../img/mobile-adlc-plugin-figma-to-tested-pr.jpg" width="1080" height="1350" alt="Poster: I open-sourced an agent that turns a Figma design into a tested pull request">
+  <div class="prose">
+<p>AI can write code fast. Shipping it is another matter.</p>
+<p>Most "AI built my app" demos stop at code that compiles. Real teams need more: requirements someone can review, tickets in Jira, tests that actually ran, and a pull request a human can trust.</p>
+<p>So I built the Mobile ADLC plugin, an agentic app development life cycle, and released it as open source under the MIT license.</p>
+<h2>What it does</h2>
+<p>You give it a Figma URL, or an offline export if you're on Figma's free plan. It then works through the same steps a good mobile team would:</p>
+<ol><li>Design analysis: it traces every screen region back to its Figma node, from the hero image to the quantity stepper.</li><li>Requirements and an SRS, with acceptance criteria per component. For example: "Log in stays disabled until the email is valid."</li><li>Jira stories, each with linked unit and UI test subtasks, shown as a preview before anything is created.</li><li>Architecture and implementation: Swift and SwiftUI with MVVM for iOS, plus experimental Kotlin, Flutter and React Native.</li><li>Unit and UI tests, run on a simulator, with the running app compared against the design at the same viewport.</li><li>Independent review, then one verified story, one commit and one draft PR at a time.</li></ol>
+<h2>The part I'm proudest of: evidence over claims</h2>
+<p>Agents are very good at saying "all tests pass". So the plugin doesn't take their word for it.</p>
+<ul><li>Test results are re-read from the real reports, such as .xcresult files, not from the agent's summary.</li><li>Screenshots and receipts are hash-checked. Skipped, duplicated or stale tests block completion.</li><li>Every artifact is validated against JSON Schemas, and the workflow state lives in a transactional SQLite store.</li><li>External writes are journaled, so a retry never creates a duplicate Jira issue or PR.</li></ul>
+<h2>Built for safety</h2>
+<p>There is one approval before any Jira write or code change. After that, routine work runs without endless prompts. PRs are always drafts, and nothing merges, releases or force-pushes on its own.</p>
+<h2>Works with the tools you already use</h2>
+<p>One installer generates native files for Claude Code, Cursor, OpenAI Codex, Gemini CLI, Antigravity, OpenCode and Windsurf, all from a single set of skills.</p>
+<p>Inside: 28 skills, 20 specialist agents, 19 JSON Schemas and 670+ regression tests. Native iOS has the full life cycle today; it's a release candidate, and I'm honest about what's still experimental.</p>
+<p>Search GitHub for madanaidev/ios-adlc-plugin, try it on a small design, and tell me what breaks. Issues and pull requests are welcome.</p>
+<p>What would you want an AI agent to prove before you merge its pull request?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/mobile-adlc-plugin-figma-to-tested-pr/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><span></span><a class="nx" href="../multi-agent-adlc-requirements-to-tested-code/"><small>Next</small>How I built a team of AI agents that takes a requirement to tested code</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
