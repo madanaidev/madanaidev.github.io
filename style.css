@@ -79,7 +79,7 @@ h1{font-size:clamp(2.5rem,min(6vw,13svh),5rem);font-weight:850;letter-spacing:-.
 .award{display:inline-block;background:#3ddc9a24;border:1px solid #3ddc9a80;color:#8ff0c4;border-radius:12px;padding:.35rem .8rem;font-weight:600;font-size:.93rem;margin-bottom:.9rem}
 .plinks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
 .panel .btn{background:#fff;color:#10142a;border-color:#fff}
-.p-hart{--pbg:radial-gradient(circle at 80% 30%,#4b47d6,transparent 55%),linear-gradient(140deg,#17184a,#0a0d22)}
+.p-orch{--pbg:radial-gradient(circle at 80% 30%,#4b47d6,transparent 55%),linear-gradient(140deg,#17184a,#0a0d22)}
 .p-setu{--pbg:radial-gradient(circle at 80% 20%,#d9671e,transparent 55%),linear-gradient(140deg,#5f1414,#2b0909)}
 .p-veg{--pbg:radial-gradient(circle at 80% 30%,#2f9a4c,transparent 60%),linear-gradient(140deg,#0c4a21,#052611)}
 .p-talk{--pbg:radial-gradient(circle at 80% 25%,#b9762b,transparent 58%),linear-gradient(140deg,#4a2410,#20100a)}
@@ -108,7 +108,7 @@ h1{font-size:clamp(2.5rem,min(6vw,13svh),5rem);font-weight:850;letter-spacing:-.
 .ico{display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:24%;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 6px 18px #0008,inset 0 1px 0 #ffffff50}
 .ico img{width:100%;height:100%;object-fit:cover}.ico svg{width:58%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .c0{--c1:#6366f1;--c2:#0891b2}.c1{--c1:#06b6d4;--c2:#059669}.c2{--c1:#8b5cf6;--c2:#db2777}.c3{--c1:#10b981;--c2:#4f46e5}.c4{--c1:#f59e0b;--c2:#dc2650}
-.d-hart{--c1:#6366f1;--c2:#22b8d6}.d-voca{--c1:#0ea5c6;--c2:#0f766e}.d-kb{--c1:#7b7f9c;--c2:#33364a}
+.d-orch{--c1:#6366f1;--c2:#22b8d6}.d-voca{--c1:#0ea5c6;--c2:#0f766e}.d-kb{--c1:#7b7f9c;--c2:#33364a}
 .d-setu,.d-veg{--c1:#fff;--c2:#fff}.d-talk{--c1:#f59e0b;--c2:#b45309}.d-phoenix{--c1:#f59e0b;--c2:#dc2650}
 .dock{display:flex;justify-content:center;gap:.35rem;width:fit-content;max-width:100%;margin-inline:auto;padding:.7rem .8rem .5rem;border-radius:28px;background:#1a2042;border:1px solid #ffffff2e;overflow-x:auto;scrollbar-width:none}
 .dock button{display:grid;justify-items:center;gap:.35rem;width:6.4rem;border:0;background:none;cursor:pointer;padding:.2rem 0 .3rem;border-radius:16px}
