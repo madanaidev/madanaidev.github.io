@@ -270,3 +270,8 @@ dialog .ico{width:5.5rem;height:5.5rem;margin:0 auto 1rem}dialog h3{font-size:1.
 .stage .dock{order:-1}
 #sheet-links{justify-content:center}#sheet-links:empty{display:none}
 .rlinks{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin-top:.6rem}.rlinks a{color:#a5f3fc;font-size:.85rem;text-decoration:underline;text-underline-offset:3px}.rlinks a:hover{color:#fff}
+
+.avail{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:600;padding:.35rem .8rem;border-radius:99px;border:1px solid #34d39966;background:#34d3991a;color:#6ee7b7;margin-bottom:.9rem}
+.avail i{width:.55rem;height:.55rem;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d39999;animation:availPulse 2s infinite}
+@keyframes availPulse{70%{box-shadow:0 0 0 .5rem #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+@media (prefers-reduced-motion:reduce){.avail i{animation:none}}
