@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP explained: how AI agents safely use files, databases and APIs | Madan Kumawat</title>
+<meta name="description" content="Model Context Protocol gives AI agents one standard way to reach tools and data. What it is, how it works, and the rules I follow when I connect agents to real systems.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/model-context-protocol-explained/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/model-context-protocol-explained/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MCP explained: how AI agents safely use files, databases and APIs | Madan Kumawat">
+<meta property="og:description" content="Model Context Protocol gives AI agents one standard way to reach tools and data. What it is, how it works, and the rules I follow when I connect agents to real systems.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/model-context-protocol-explained.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MCP explained: how AI agents safely use files, databases and APIs", "description": "Model Context Protocol gives AI agents one standard way to reach tools and data. What it is, how it works, and the rules I follow when I connect agents to real systems.", "image": "https://madanaidev.github.io/blog/img/model-context-protocol-explained.jpg", "datePublished": "2026-12-10", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/model-context-protocol-explained/", "keywords": "AI Agents, MCP, Architecture"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 3 · <time datetime="2026-12-10">10 December 2026</time> · 2 min read</p>
+  <h1>MCP explained: how AI agents safely use files, databases and APIs</h1>
+  <p class="tags"><span>AI Agents</span><span>MCP</span><span>Architecture</span></p>
+  <img class="poster" src="../img/model-context-protocol-explained.jpg" width="1080" height="1350" alt="Poster: MCP explained: how AI agents safely use files, databases and APIs">
+  <div class="prose">
+<p>Before MCP, every AI integration I built had the same problem: a pile of custom glue code between the model and each tool.</p>
+<p>Model Context Protocol (MCP) fixes that. Think of it as USB-C for AI agents: one standard way for an agent to discover and use tools, data and prompts.</p>
+<h2>How it works</h2>
+<ul><li>An MCP server wraps a system, such as your file system, a database, Jira, GitHub or Figma, and describes what it can do as tools.</li><li>An MCP client lives inside the AI app, for example Claude Code, Cursor or an agent you build yourself.</li><li>The agent sees a list of tools with typed inputs, decides which one to call, and gets structured results back.</li></ul>
+<p>The model never gets raw credentials. The server holds them and decides what the agent is allowed to do.</p>
+<h2>Where I use it</h2>
+<p>In the multi-agent life cycle I built at work, MCP gives agents access to project files, databases and external APIs. In my open-source Mobile ADLC plugin, agents talk to Figma, Jira and GitHub through MCP servers, and authentication stays in the user's own tool settings, never in the plugin.</p>
+<h2>My rules for connecting agents to real systems</h2>
+<ol><li>Least privilege. Give each server the minimum scope it needs. Read-only first.</li><li>One approval for writes. Agents can read freely, but creating a Jira issue or a pull request needs a clear, recorded approval.</li><li>Journal every external write, so a retry can't create duplicates.</li><li>Treat tool output as data, not instructions. A design file or web page can contain text that looks like a command; the agent must not obey it.</li><li>Watch the rate limits. Figma's MCP server, for example, allows far fewer calls on free seats than on paid ones.</li></ol>
+<h2>Why it matters for teams</h2>
+<p>MCP turns "the AI can't see our systems" into a configuration task. You can swap the model or the AI tool and keep the same servers. That's what makes agent workflows maintainable instead of one-off demos.</p>
+<p>Have you connected an agent to a real system yet? Which MCP server would help your team most?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/model-context-protocol-explained/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../multi-agent-adlc-requirements-to-tested-code/"><small>Previous</small>How I built a team of AI agents that takes a requirement to tested code</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
