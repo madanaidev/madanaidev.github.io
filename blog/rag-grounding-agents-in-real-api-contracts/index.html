@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why my AI agents don&#x27;t invent APIs: RAG grounded in real contracts | Madan Kumawat</title>
+<meta name="description" content="Retrieval-augmented generation keeps coding agents honest. How I index API contracts, docs and code, and the retrieval mistakes that cause hallucinated endpoints.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/rag-grounding-agents-in-real-api-contracts/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/rag-grounding-agents-in-real-api-contracts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why my AI agents don&#x27;t invent APIs: RAG grounded in real contracts | Madan Kumawat">
+<meta property="og:description" content="Retrieval-augmented generation keeps coding agents honest. How I index API contracts, docs and code, and the retrieval mistakes that cause hallucinated endpoints.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/rag-grounding-agents-in-real-api-contracts.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why my AI agents don't invent APIs: RAG grounded in real contracts", "description": "Retrieval-augmented generation keeps coding agents honest. How I index API contracts, docs and code, and the retrieval mistakes that cause hallucinated endpoints.", "image": "https://madanaidev.github.io/blog/img/rag-grounding-agents-in-real-api-contracts.jpg", "datePublished": "2026-12-11", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/rag-grounding-agents-in-real-api-contracts/", "keywords": "AI Agents, RAG, Vector Search"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 4 · <time datetime="2026-12-11">11 December 2026</time> · 1 min read</p>
+  <h1>Why my AI agents don&#x27;t invent APIs: RAG grounded in real contracts</h1>
+  <p class="tags"><span>AI Agents</span><span>RAG</span><span>Vector Search</span></p>
+  <img class="poster" src="../img/rag-grounding-agents-in-real-api-contracts.jpg" width="1080" height="1350" alt="Poster: Why my AI agents don&#x27;t invent APIs: RAG grounded in real contracts">
+  <div class="prose">
+<p>The most expensive AI bug I've seen isn't a crash. It's a confident agent calling an API endpoint that doesn't exist.</p>
+<p>Large language models are trained to sound right. Without your project's real contracts in front of them, they fill the gaps with something plausible. Plausible isn't the same as correct.</p>
+<p>That's why every agent in the life cycle I built uses RAG (retrieval-augmented generation).</p>
+<h2>What gets indexed</h2>
+<ul><li>API contracts: OpenAPI specs, request and response schemas, error codes.</li><li>Project documentation and decisions: what was agreed, and why.</li><li>The existing code: models, services, naming conventions.</li></ul>
+<h2>What makes retrieval work for code</h2>
+<ol><li>Chunk by meaning, not by length. One endpoint, one data type or one function per chunk. A chunk that cuts a schema in half is worse than useless.</li><li>Keep metadata: file path, service name, version. It lets you filter before you search.</li><li>Use hybrid search. Exact names like <code>createInvoice</code> need keyword matching; questions like "how do we refund an order?" need vector similarity. Use both.</li><li>Retrieve less, but better. Five precise chunks beat thirty loosely related ones that bury the answer.</li><li>Make the agent cite its source. If it can't point to the contract it used, treat the output as a guess.</li></ol>
+<h2>The final safety net</h2>
+<p>Retrieval reduces hallucination; it doesn't remove it. So the generated code is checked against the contract: types, required fields and status codes. Tests then run against mock data built from the same contract.</p>
+<h2>Lessons</h2>
+<ul><li>Stale indexes are silent killers. Re-index when contracts change, ideally from CI.</li><li>Most "the model is bad" complaints are really retrieval problems.</li><li>Evaluation matters: keep a set of questions with known answers and measure retrieval quality, not just the final output.</li></ul>
+<p>I've also been sharpening this with MongoDB's courses on RAG and vector search, which I'll share on Day 8.</p>
+<p>How do you keep AI-generated code in line with your real APIs?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/rag-grounding-agents-in-real-api-contracts/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../model-context-protocol-explained/"><small>Previous</small>MCP explained: how AI agents safely use files, databases and APIs</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
