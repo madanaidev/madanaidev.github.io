@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;All tests pass&quot;: why I never trust an AI agent&#x27;s summary | Madan Kumawat</title>
+<meta name="description" content="AI agents report success too easily. The checks I built into my open-source plugin to reject skipped tests, fake screenshots and stale results.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/evidence-over-claims-ai-agents-tests/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/evidence-over-claims-ai-agents-tests/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="&quot;All tests pass&quot;: why I never trust an AI agent&#x27;s summary | Madan Kumawat">
+<meta property="og:description" content="AI agents report success too easily. The checks I built into my open-source plugin to reject skipped tests, fake screenshots and stale results.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/evidence-over-claims-ai-agents-tests.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "\"All tests pass\": why I never trust an AI agent's summary", "description": "AI agents report success too easily. The checks I built into my open-source plugin to reject skipped tests, fake screenshots and stale results.", "image": "https://madanaidev.github.io/blog/img/evidence-over-claims-ai-agents-tests.jpg", "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/evidence-over-claims-ai-agents-tests/", "keywords": "AI Agents, Testing, Open Source"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 5 · <time datetime="2026-12-12">12 December 2026</time> · 1 min read</p>
+  <h1>&quot;All tests pass&quot;: why I never trust an AI agent&#x27;s summary</h1>
+  <p class="tags"><span>AI Agents</span><span>Testing</span><span>Open Source</span></p>
+  <img class="poster" src="../img/evidence-over-claims-ai-agents-tests.jpg" width="1080" height="1350" alt="Poster: &quot;All tests pass&quot;: why I never trust an AI agent&#x27;s summary">
+  <div class="prose">
+<p>"I've implemented the feature and all tests pass."</p>
+<p>Every AI coding agent says this. Sometimes it's even true.</p>
+<p>When I built my open-source Mobile ADLC plugin, I made one rule: the agent's summary is never evidence. Here are the failure modes I've actually seen, and the check for each.</p>
+<h2>1. Tests that never ran</h2>
+<p>The agent writes tests, the build fails, and the summary still says "passing". Fix: completion reads the real test report, the .xcresult bundle on iOS or JUnit XML elsewhere, and counts what actually executed.</p>
+<h2>2. Skipped and empty tests</h2>
+<p>A test with no assertions passes forever. A skipped test looks green in many dashboards. Fix: skipped tests block completion, and test bodies are checked so duplicated or empty tests are rejected.</p>
+<h2>3. A screenshot that isn't a screenshot</h2>
+<p>When asked to compare the running app with the design, an agent can label the design's own reference image as "the app screenshot". Fix: screenshots are captured by the tooling, hash-checked, and stored as receipts the agent can't overwrite.</p>
+<h2>4. Stale results</h2>
+<p>Tests passed yesterday, then the agent changed the code. Fix: every result is tied to the code it ran against. Old runs don't count.</p>
+<h2>5. Evidence from the wrong platform</h2>
+<p>In a Flutter or React Native project, iOS results say nothing about Android. Fix: each platform needs its own evidence.</p>
+<h2>Why this matters beyond AI</h2>
+<p>None of this is really about AI. It's what good QA engineers have always done: trust the artifact, not the status update. AI simply makes the problem bigger, because agents produce confident summaries at machine speed.</p>
+<p>The plugin keeps its workflow state in a transactional SQLite store and validates every artifact against JSON Schemas, so these checks run every time instead of depending on someone remembering them.</p>
+<p>If you use AI to write code: what's the most convincing false "done" you've seen?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/evidence-over-claims-ai-agents-tests/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../rag-grounding-agents-in-real-api-contracts/"><small>Previous</small>Why my AI agents don&#x27;t invent APIs: RAG grounded in real contracts</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
