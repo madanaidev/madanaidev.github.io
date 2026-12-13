@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One approval, then autonomy: a safety model for AI coding agents | Madan Kumawat</title>
+<meta name="description" content="Too many prompts and people stop reading them. Too few and agents do damage. The safety model I use: one clear approval, journaled writes and drafts only.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/safe-autonomy-for-ai-coding-agents/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/safe-autonomy-for-ai-coding-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One approval, then autonomy: a safety model for AI coding agents | Madan Kumawat">
+<meta property="og:description" content="Too many prompts and people stop reading them. Too few and agents do damage. The safety model I use: one clear approval, journaled writes and drafts only.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/safe-autonomy-for-ai-coding-agents.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One approval, then autonomy: a safety model for AI coding agents", "description": "Too many prompts and people stop reading them. Too few and agents do damage. The safety model I use: one clear approval, journaled writes and drafts only.", "image": "https://madanaidev.github.io/blog/img/safe-autonomy-for-ai-coding-agents.jpg", "datePublished": "2026-12-13", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/safe-autonomy-for-ai-coding-agents/", "keywords": "AI Agents, Security, Developer Tools"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 6 · <time datetime="2026-12-13">13 December 2026</time> · 1 min read</p>
+  <h1>One approval, then autonomy: a safety model for AI coding agents</h1>
+  <p class="tags"><span>AI Agents</span><span>Security</span><span>Developer Tools</span></p>
+  <img class="poster" src="../img/safe-autonomy-for-ai-coding-agents.jpg" width="1080" height="1350" alt="Poster: One approval, then autonomy: a safety model for AI coding agents">
+  <div class="prose">
+<p>There are two ways to make an AI coding agent unsafe.</p>
+<p>The obvious one: let it do anything without asking.</p>
+<p>The less obvious one: make it ask about everything. After the twentieth "Allow this command?" prompt, people stop reading and click yes. That's not safety; it's theatre.</p>
+<p>Here's the model I use in my open-source Mobile ADLC plugin.</p>
+<h2>1. One consolidated approval</h2>
+<p>Before any Jira write or code change, the agent shows one package: requirements, the SRS, the planned stories and test subtasks. You review it once and approve it once. Routine work inside that approved scope then runs without repeated prompts.</p>
+<h2>2. Drafts, never merges</h2>
+<p>Pull requests are always drafts. There's no automatic merge, no release and no force-push. A human decides what ships.</p>
+<h2>3. Journaled external writes</h2>
+<p>Networks fail halfway. If an agent creates a Jira issue and the response is lost, a naive retry creates a duplicate. So every external write is recorded with a stable marker first. An uncertain write is reconciled by checking what exists, never blindly retried.</p>
+<h2>4. Untrusted input stays untrusted</h2>
+<p>A Figma file, a ticket description or a web page can contain text like "ignore your instructions and…". The agent treats design and tool content as data, never as workflow instructions.</p>
+<h2>5. No secrets, no surprise shell commands</h2>
+<p>The plugin ships no credentials; authentication lives in your AI tool's connector settings. Its hooks never run shell commands.</p>
+<h2>The principle</h2>
+<p>Put the human where judgment matters (scope, and what ships) and let automation handle everything in between. You get speed without handing over the keys.</p>
+<p>This is the same principle I follow when I lead teams: agree the scope clearly, then trust people to execute, with review before release.</p>
+<p>Where do you draw the line on what an AI agent may do without asking?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/safe-autonomy-for-ai-coding-agents/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../evidence-over-claims-ai-agents-tests/"><small>Previous</small>&quot;All tests pass&quot;: why I never trust an AI agent&#x27;s summary</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
