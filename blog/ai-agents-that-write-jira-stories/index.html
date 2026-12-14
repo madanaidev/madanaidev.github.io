@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching an AI agent to write Jira stories a developer can actually pick up | Madan Kumawat</title>
+<meta name="description" content="Vague tickets waste more time than slow code. How my agents turn requirements into Jira stories with acceptance criteria and linked test subtasks, previewed before anything is created.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/ai-agents-that-write-jira-stories/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/ai-agents-that-write-jira-stories/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teaching an AI agent to write Jira stories a developer can actually pick up | Madan Kumawat">
+<meta property="og:description" content="Vague tickets waste more time than slow code. How my agents turn requirements into Jira stories with acceptance criteria and linked test subtasks, previewed before anything is created.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/ai-agents-that-write-jira-stories.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Teaching an AI agent to write Jira stories a developer can actually pick up", "description": "Vague tickets waste more time than slow code. How my agents turn requirements into Jira stories with acceptance criteria and linked test subtasks, previewed before anything is created.", "image": "https://madanaidev.github.io/blog/img/ai-agents-that-write-jira-stories.jpg", "datePublished": "2026-12-14", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/ai-agents-that-write-jira-stories/", "keywords": "AI Agents, Agile, Jira"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 7 · <time datetime="2026-12-14">14 December 2026</time> · 1 min read</p>
+  <h1>Teaching an AI agent to write Jira stories a developer can actually pick up</h1>
+  <p class="tags"><span>AI Agents</span><span>Agile</span><span>Jira</span></p>
+  <img class="poster" src="../img/ai-agents-that-write-jira-stories.jpg" width="1080" height="1350" alt="Poster: Teaching an AI agent to write Jira stories a developer can actually pick up">
+  <div class="prose">
+<p>A developer can lose half a day to one vague ticket: "Implement login screen."</p>
+<p>Which fields? What happens on a wrong password? Is the button disabled until the email is valid? Who decides?</p>
+<p>When I built agents that plan work in Jira, the goal wasn't to create tickets faster. It was to create tickets nobody has to ask questions about.</p>
+<h2>What a good agent-written story contains</h2>
+<ol><li>A traceable source. Every story links back to where the requirement came from: a Figma node, a section of the SRS or a client note.</li><li>A real user story. Who wants it, what they want and why, in one line.</li><li>Acceptance criteria that can be tested. One behaviour per criterion, for example "Log in stays disabled until the email is valid", not "Login should work properly".</li><li>Linked test subtasks. A unit test subtask and a UI test subtask per story, so testing is planned work, not an afterthought.</li><li>Clear boundaries. What's out of scope is written down too.</li></ol>
+<h2>Preview first, create later</h2>
+<p>Agents that write straight to Jira make a mess fast. My agents first show a preview of every story and subtask. A human reviews the plan once and approves it. Only then are issues created, and each write is journaled so a retry never duplicates a story.</p>
+<h2>Why test subtasks change everything</h2>
+<p>When test work is a subtask of the story, three things happen:<br>→ Estimates include testing, so sprints stop overflowing.<br>→ "Done" means tested, because the story can't close with open subtasks.<br>→ Reviewers can trace every criterion to a test, which is the heart of the V-model.</p>
+<h2>The lesson for human teams too</h2>
+<p>Agents forced me to make our team's unwritten rules explicit. If a story isn't clear enough for an AI agent to implement, it usually isn't clear enough for a new developer either.</p>
+<p>What's the most common thing missing from the tickets you pick up?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/ai-agents-that-write-jira-stories/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../safe-autonomy-for-ai-coding-agents/"><small>Previous</small>One approval, then autonomy: a safety model for AI coding agents</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
