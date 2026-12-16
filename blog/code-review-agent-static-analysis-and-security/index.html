@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a code review agent should check, and what it should leave to humans | Madan Kumawat</title>
+<meta name="description" content="My reviewer agent runs static analysis and hunts for vulnerabilities before code moves on. Here&#x27;s its checklist, and the review questions I still keep for people.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/code-review-agent-static-analysis-and-security/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/code-review-agent-static-analysis-and-security/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a code review agent should check, and what it should leave to humans | Madan Kumawat">
+<meta property="og:description" content="My reviewer agent runs static analysis and hunts for vulnerabilities before code moves on. Here&#x27;s its checklist, and the review questions I still keep for people.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/code-review-agent-static-analysis-and-security.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a code review agent should check, and what it should leave to humans", "description": "My reviewer agent runs static analysis and hunts for vulnerabilities before code moves on. Here's its checklist, and the review questions I still keep for people.", "image": "https://madanaidev.github.io/blog/img/code-review-agent-static-analysis-and-security.jpg", "datePublished": "2026-12-17", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/code-review-agent-static-analysis-and-security/", "keywords": "AI Agents, Code Review, Security"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 10 · <time datetime="2026-12-17">17 December 2026</time> · 1 min read</p>
+  <h1>What a code review agent should check, and what it should leave to humans</h1>
+  <p class="tags"><span>AI Agents</span><span>Code Review</span><span>Security</span></p>
+  <img class="poster" src="../img/code-review-agent-static-analysis-and-security.jpg" width="1080" height="1350" alt="Poster: What a code review agent should check, and what it should leave to humans">
+  <div class="prose">
+<p>In the multi-agent life cycle I built, nothing moves from coding to testing without passing a reviewer agent.</p>
+<p>It isn't there to replace human code review. It's there so human reviewers stop spending their attention on things a machine catches better.</p>
+<h2>What my reviewer agent checks</h2>
+<ol><li>Static analysis first. Lint, compiler warnings and analyzer findings are collected from real tools, not the model's opinion.</li><li>Secrets. Hard-coded API keys, tokens and passwords are flagged before they reach a commit.</li><li>Risky patterns. Force unwraps in Swift, unchecked inputs, SQL built from strings, unsafe deserialization, and network calls without TLS.</li><li>Error handling. Every network or database call needs a failure path a user would understand.</li><li>Tests for the change. New behaviour without a test is sent back.</li><li>Consistency. Naming, structure and architecture rules the team already agreed on.</li></ol>
+<p>The agent writes structured findings, each with a file, a line, a severity and a suggested fix, so another agent can repair them and the reviewer can check again.</p>
+<h2>What I keep for humans</h2>
+<ul><li>Is this the right design, or are we solving the wrong problem well?</li><li>Will the next developer understand it in six months?</li><li>Is it the simplest thing that works?</li><li>Does it match what the client actually needs?</li><li>Should it ship now, or wait?</li></ul>
+<p>These are judgment calls about trade-offs, people and products. An agent can raise them, but a person should decide.</p>
+<h2>A tip from leading reviews</h2>
+<p>Whether the reviewer is a person or an agent, comments should be specific and actionable: what's wrong, why it matters, and a suggested fix. "This is bad" helps nobody.</p>
+<p>What do you still catch in code review that no tool has ever caught for you?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/code-review-agent-static-analysis-and-security/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../tracing-every-ui-element-to-its-figma-source/"><small>Previous</small>Design fidelity starts with tracing every UI element to its Figma source</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
