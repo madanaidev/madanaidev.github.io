@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design fidelity starts with tracing every UI element to its Figma source | Madan Kumawat</title>
+<meta name="description" content="Why my agent binds each screen region to a Figma node before writing code, and how that turns &quot;looks a bit off&quot; into a checkable list.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/tracing-every-ui-element-to-its-figma-source/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/tracing-every-ui-element-to-its-figma-source/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Design fidelity starts with tracing every UI element to its Figma source | Madan Kumawat">
+<meta property="og:description" content="Why my agent binds each screen region to a Figma node before writing code, and how that turns &quot;looks a bit off&quot; into a checkable list.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/tracing-every-ui-element-to-its-figma-source.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Design fidelity starts with tracing every UI element to its Figma source", "description": "Why my agent binds each screen region to a Figma node before writing code, and how that turns \"looks a bit off\" into a checkable list.", "image": "https://madanaidev.github.io/blog/img/tracing-every-ui-element-to-its-figma-source.jpg", "datePublished": "2026-12-16", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/tracing-every-ui-element-to-its-figma-source/", "keywords": "AI Agents, Figma, iOS, Design"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 9 · <time datetime="2026-12-16">16 December 2026</time> · 1 min read</p>
+  <h1>Design fidelity starts with tracing every UI element to its Figma source</h1>
+  <p class="tags"><span>AI Agents</span><span>Figma</span><span>iOS</span><span>Design</span></p>
+  <img class="poster" src="../img/tracing-every-ui-element-to-its-figma-source.jpg" width="1080" height="1350" alt="Poster: Design fidelity starts with tracing every UI element to its Figma source">
+  <div class="prose">
+<p>"It looks a bit off" is the most expensive sentence in mobile development.</p>
+<p>Nobody can test it, nobody can estimate it, and the fix-review-fix loop between design and development can eat days.</p>
+<p>In my open-source Mobile ADLC plugin, the agent doesn't start with code. It starts by tracing the design.</p>
+<h2>What design source tracing means</h2>
+<p>For every screen, the agent builds a design model: a list of regions, and for each one, the Figma node it comes from. For example, on a product screen:</p>
+<ul><li>the full-bleed hero photo,</li><li>the serif headline,</li><li>the image slider with page dots,</li><li>the size selector,</li><li>the quantity stepper,</li><li>the nutrition card.</li></ul>
+<p>Each region gets an ID, a kind (image, text, button, stepper…), its properties and the exact Figma node ID. Colours, fonts and spacing come from the file's design tokens, not from eyeballing a screenshot.</p>
+<h2>Why it pays off later</h2>
+<ol><li>Requirements become specific. "Selecting 1 kg updates the price to $9.00" can be traced to the size selector node.</li><li>Nothing gets silently dropped. If a region has no implementation, the trace shows it.</li><li>Visual checks get a target. After the build, the running app is captured on a simulator and compared with the design at the same viewport, region by region.</li><li>Changes are traceable. When the designer edits a node, you know exactly which code and tests it affects.</li></ol>
+<h2>What it can't do</h2>
+<p>Fonts are never included in a Figma export, so you add the font files yourself. And plain image or icon folders aren't enough: the agent needs the structured node tree to understand layout. When something is missing, it says so instead of guessing.</p>
+<h2>The bigger idea</h2>
+<p>Traceability isn't bureaucracy. It's how you turn subjective feedback into a checklist. That works with or without AI.</p>
+<p>Designers and developers: what causes the most back-and-forth on your team?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/tracing-every-ui-element-to-its-figma-source/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../badges-and-awards-2026/"><small>Previous</small>Twelve verified badges and three company awards: what each one taught me</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
