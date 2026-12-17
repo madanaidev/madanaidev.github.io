@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing tests that mean something, with an AI QA agent | Madan Kumawat</title>
+<meta name="description" content="AI can generate hundreds of tests that prove nothing. How my QA agent writes tests from acceptance criteria, builds realistic mock data and avoids the usual traps.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/qa-agent-meaningful-tests-and-mock-data/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/qa-agent-meaningful-tests-and-mock-data/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Writing tests that mean something, with an AI QA agent | Madan Kumawat">
+<meta property="og:description" content="AI can generate hundreds of tests that prove nothing. How my QA agent writes tests from acceptance criteria, builds realistic mock data and avoids the usual traps.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/qa-agent-meaningful-tests-and-mock-data.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Writing tests that mean something, with an AI QA agent", "description": "AI can generate hundreds of tests that prove nothing. How my QA agent writes tests from acceptance criteria, builds realistic mock data and avoids the usual traps.", "image": "https://madanaidev.github.io/blog/img/qa-agent-meaningful-tests-and-mock-data.jpg", "datePublished": "2026-12-18", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/qa-agent-meaningful-tests-and-mock-data/", "keywords": "AI Agents, Testing, iOS"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 11 · <time datetime="2026-12-18">18 December 2026</time> · 1 min read</p>
+  <h1>Writing tests that mean something, with an AI QA agent</h1>
+  <p class="tags"><span>AI Agents</span><span>Testing</span><span>iOS</span></p>
+  <img class="poster" src="../img/qa-agent-meaningful-tests-and-mock-data.jpg" width="1080" height="1350" alt="Poster: Writing tests that mean something, with an AI QA agent">
+  <div class="prose">
+<p>Ask an AI to "write tests" and you'll get plenty of them. Many will test that a variable equals the value it was just set to.</p>
+<p>High coverage, zero confidence.</p>
+<p>The QA agent in the life cycle I built follows a few rules that make its tests worth running.</p>
+<h2>1. Tests start from acceptance criteria</h2>
+<p>Every acceptance criterion in a story gets at least one test. If a criterion says "Log in stays disabled until the email is valid", there's a test that types an invalid email and checks the button, then a valid one and checks again.</p>
+<p>That's the V-model in practice: requirements on one side, matching tests on the other.</p>
+<h2>2. Assert behaviour, not implementation</h2>
+<p>Good tests check what a user sees or what an API returns, not private variables. They survive refactoring, which is exactly when you need them.</p>
+<h2>3. Mock data comes from the contract</h2>
+<p>The agent builds mock data from the real API contract: required fields, realistic values, and the awkward cases, such as empty lists, very long names, missing optional fields and Arabic text for right-to-left layouts.</p>
+<h2>4. The unhappy path counts</h2>
+<ul><li>Network errors and timeouts</li><li>Empty states</li><li>Expired sessions</li><li>Invalid input</li></ul>
+<p>Most production bugs I've fixed in 10 years lived here, not on the happy path.</p>
+<h2>5. The right test at the right level</h2>
+<p>Unit tests for view models and business rules: fast and many. UI tests for key user journeys: slower, so fewer and more important. On iOS that means XCTest and XCUITest.</p>
+<h2>6. It only counts if it ran</h2>
+<p>The tests are executed and the results are read from the real report, not from the agent's summary.</p>
+<h2>What changed for the team</h2>
+<p>Developers stopped seeing tests as a chore after the feature, because the test plan existed before the code did.</p>
+<p>What's your rule for deciding whether a test is worth keeping?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/qa-agent-meaningful-tests-and-mock-data/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../code-review-agent-static-analysis-and-security/"><small>Previous</small>What a code review agent should check, and what it should leave to humans</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
