@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can an AI agent answer a phone call? What iOS and Android actually allow | Madan Kumawat</title>
+<meta name="description" content="A feasibility study on AI voice agents for phone calls: why apps can&#x27;t inject audio into cellular calls on iOS or Android, and the compliant path that works.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/can-an-ai-agent-answer-a-phone-call/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/can-an-ai-agent-answer-a-phone-call/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can an AI agent answer a phone call? What iOS and Android actually allow | Madan Kumawat">
+<meta property="og:description" content="A feasibility study on AI voice agents for phone calls: why apps can&#x27;t inject audio into cellular calls on iOS or Android, and the compliant path that works.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/can-an-ai-agent-answer-a-phone-call.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Can an AI agent answer a phone call? What iOS and Android actually allow", "description": "A feasibility study on AI voice agents for phone calls: why apps can't inject audio into cellular calls on iOS or Android, and the compliant path that works.", "image": "https://madanaidev.github.io/blog/img/can-an-ai-agent-answer-a-phone-call.jpg", "datePublished": "2026-12-20", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/can-an-ai-agent-answer-a-phone-call/", "keywords": "Voice AI, iOS, Android, Telecom"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 13 · <time datetime="2026-12-20">20 December 2026</time> · 2 min read</p>
+  <h1>Can an AI agent answer a phone call? What iOS and Android actually allow</h1>
+  <p class="tags"><span>Voice AI</span><span>iOS</span><span>Android</span><span>Telecom</span></p>
+  <img class="poster" src="../img/can-an-ai-agent-answer-a-phone-call.jpg" width="1080" height="1350" alt="Poster: Can an AI agent answer a phone call? What iOS and Android actually allow">
+  <div class="prose">
+<p>A client asked a simple question: "Can our app let an AI agent answer the phone for me?"</p>
+<p>The honest answer took a research project. I led the telecom research and designed the architecture. Here's what I found.</p>
+<h2>The cellular call wall</h2>
+<p>On both iOS and Android, a normal phone call over the carrier network is protected by the operating system.</p>
+<ul><li>iOS: CallKit lets VoIP apps show the native call screen and manage call state. It does not give apps access to the audio of a cellular call, and it doesn't let them inject audio into one.</li><li>Android: the Telecom framework lets apps manage calls, and some roles can screen them, but ordinary apps can't record or inject audio into a carrier call on modern Android versions.</li></ul>
+<p>Both platforms do this on purpose. A phone call is one of the most privacy-sensitive things on your device.</p>
+<p>So "an app that answers your normal calls with AI" isn't something you can build compliantly for the public stores.</p>
+<h2>The path that works: VoIP</h2>
+<p>Move the call off the carrier and onto VoIP, and you control the audio end to end:</p>
+<ol><li>The caller dials a number provided by a telephony platform such as Twilio, or your own Asterisk server.</li><li>The call arrives over SIP.</li><li>Audio is streamed in real time, for example over WebRTC or a media stream, to your AI voice agent.</li><li>Speech is transcribed, the agent decides the reply, and synthesized speech goes back into the call.</li><li>The app uses CallKit or Android Telecom to present the call natively when a human takes over.</li></ol>
+<h2>What makes it hard</h2>
+<ul><li>Latency: every step adds delay, and people notice pauses above about a second.</li><li>Turn-taking: knowing when the caller has finished speaking.</li><li>Consent and recording laws, which differ by country.</li></ul>
+<p>Feasibility studies aren't glamorous, but saying "no, but here's what will work" early saves a client months.</p>
+<p>Would you trust an AI agent to answer calls for your business?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/can-an-ai-agent-answer-a-phone-call/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../running-local-llms-with-llama-cpp-and-gguf/"><small>Previous</small>Running AI models on my own Mac: what I learned with llama.cpp and GGUF</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
