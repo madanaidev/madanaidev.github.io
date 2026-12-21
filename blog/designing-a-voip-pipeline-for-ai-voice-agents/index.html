@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a real-time VoIP pipeline for an AI voice agent | Madan Kumawat</title>
+<meta name="description" content="The architecture behind two-way AI voice calls: SIP, Twilio or Asterisk, WebRTC streams, speech recognition, the agent and speech synthesis, and the latency budget that ties them together.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/designing-a-voip-pipeline-for-ai-voice-agents/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/designing-a-voip-pipeline-for-ai-voice-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Designing a real-time VoIP pipeline for an AI voice agent | Madan Kumawat">
+<meta property="og:description" content="The architecture behind two-way AI voice calls: SIP, Twilio or Asterisk, WebRTC streams, speech recognition, the agent and speech synthesis, and the latency budget that ties them together.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/designing-a-voip-pipeline-for-ai-voice-agents.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Designing a real-time VoIP pipeline for an AI voice agent", "description": "The architecture behind two-way AI voice calls: SIP, Twilio or Asterisk, WebRTC streams, speech recognition, the agent and speech synthesis, and the latency budget that ties them together.", "image": "https://madanaidev.github.io/blog/img/designing-a-voip-pipeline-for-ai-voice-agents.jpg", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/designing-a-voip-pipeline-for-ai-voice-agents/", "keywords": "Voice AI, WebRTC, Architecture"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 14 · <time datetime="2026-12-21">21 December 2026</time> · 2 min read</p>
+  <h1>Designing a real-time VoIP pipeline for an AI voice agent</h1>
+  <p class="tags"><span>Voice AI</span><span>WebRTC</span><span>Architecture</span></p>
+  <img class="poster" src="../img/designing-a-voip-pipeline-for-ai-voice-agents.jpg" width="1080" height="1350" alt="Poster: Designing a real-time VoIP pipeline for an AI voice agent">
+  <div class="prose">
+<p>Yesterday I explained why an AI agent can't answer ordinary cellular calls on iOS or Android. Today, the architecture that does work.</p>
+<h2>The pipeline</h2>
+<ol><li>Telephony entry. The caller dials a number on a platform like Twilio, or on your own Asterisk server if you need full control or lower cost at volume.</li><li>SIP signalling. The call arrives as a SIP session: who's calling, codecs, and call state.</li><li>Real-time media. Audio flows as a live stream, over WebRTC or a media-stream WebSocket, in both directions.</li><li>Speech recognition. Streaming speech-to-text produces partial transcripts while the caller is still talking.</li><li>The agent. A language model, grounded in the business's data, decides what to say or which action to take.</li><li>Speech synthesis. Text-to-speech streams audio back into the call.</li><li>Hand-off. When a human needs to take over, the app presents the call natively with CallKit on iOS or the Telecom framework on Android.</li></ol>
+<h2>The latency budget</h2>
+<p>People feel a pause of more than about a second as awkward. So every stage gets a budget, and everything streams:</p>
+<ul><li>Start transcribing before the caller finishes.</li><li>Start speaking the first sentence while the rest is still being generated.</li><li>Keep the model close to the media server, or local for simple steps.</li></ul>
+<p>That's why I benchmarked quantized local models with llama.cpp: a small local model can handle quick, predictable turns, with a larger cloud model for harder questions.</p>
+<h2>The hard parts nobody shows in demos</h2>
+<ul><li>Barge-in: the caller interrupts, so the agent must stop speaking immediately.</li><li>Turn detection: silence isn't always the end of a turn.</li><li>Echo and noise from phone audio.</li><li>Failure paths: when any component fails, the caller should reach a human, not dead air.</li><li>Compliance: recording consent and data retention rules per country.</li></ul>
+<p>I've worked with WebRTC, SIP, Twilio, Asterisk, Vonage and QuickBlox across a decade of calling apps. AI changes the middle of the pipeline, but the real-time engineering around it is what makes it feel human.</p>
+<p>What's the longest pause you'd accept from a voice assistant?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/designing-a-voip-pipeline-for-ai-voice-agents/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../can-an-ai-agent-answer-a-phone-call/"><small>Previous</small>Can an AI agent answer a phone call? What iOS and Android actually allow</a><a class="nx" href="../one-skill-set-seven-ai-coding-tools/"><small>Next</small>One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>

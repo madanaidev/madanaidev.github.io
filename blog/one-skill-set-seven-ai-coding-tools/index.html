@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in | Madan Kumawat</title>
+<meta name="description" content="Claude Code, Cursor, Codex, Gemini CLI, Antigravity, OpenCode and Windsurf all expect different files. How one installer generates each tool&#x27;s native format from a single source.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/one-skill-set-seven-ai-coding-tools/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/one-skill-set-seven-ai-coding-tools/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in | Madan Kumawat">
+<meta property="og:description" content="Claude Code, Cursor, Codex, Gemini CLI, Antigravity, OpenCode and Windsurf all expect different files. How one installer generates each tool&#x27;s native format from a single source.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/one-skill-set-seven-ai-coding-tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in", "description": "Claude Code, Cursor, Codex, Gemini CLI, Antigravity, OpenCode and Windsurf all expect different files. How one installer generates each tool's native format from a single source.", "image": "https://madanaidev.github.io/blog/img/one-skill-set-seven-ai-coding-tools.jpg", "datePublished": "2026-12-22", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/one-skill-set-seven-ai-coding-tools/", "keywords": "Open Source, AI Agents, Developer Tools"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 15 · <time datetime="2026-12-22">22 December 2026</time> · 2 min read</p>
+  <h1>One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in</h1>
+  <p class="tags"><span>Open Source</span><span>AI Agents</span><span>Developer Tools</span></p>
+  <img class="poster" src="../img/one-skill-set-seven-ai-coding-tools.jpg" width="1080" height="1350" alt="Poster: One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in">
+  <div class="prose">
+<p>Every AI coding tool wants its instructions in a different place.</p>
+<p>Claude Code reads skills and agents from .claude. Cursor wants rules. Codex reads AGENTS.md. Gemini CLI uses GEMINI.md and its own commands. Antigravity, OpenCode and Windsurf each have their own layout too.</p>
+<p>When I built my open-source Mobile ADLC plugin, I didn't want to pick one tool and lock everyone else out. So it has one source of truth and one installer.</p>
+<h2>How it works</h2>
+<ul><li>The plugin's 28 skills and 20 specialist agents are written once, as plain Markdown with a shared structure.</li><li>The installer reads them and generates each tool's native files: skills, agents, commands, rules or workflows.</li><li>It can install into one project, so everyone who clones the app repo gets the same setup, or globally for all your projects.</li></ul>
+<pre><code>./install.sh --host all --project /path/to/your-app
+./install.sh --host claude --host cursor --project /path/to/your-app
+./install.sh --host claude --global</code></pre>
+<h2>Rules I followed so it's safe to run in real repos</h2>
+<ol><li>Dry run first. <code>--dry-run</code> shows every file it would write.</li><li>Never overwrite what it didn't create, unless you pass <code>--force</code>.</li><li>Respect existing files. If you already have an AGENTS.md or GEMINI.md, your content stays; the plugin adds its own clearly marked section.</li><li>Keep the engine in the project, so the generated files work for every teammate, not just on my machine.</li></ol>
+<h2>Being honest about support</h2>
+<p>The workflow is developed and validated on Antigravity. The other tools use generated adapters that read the same skills and scripts, but I label them as not separately certified. I'd rather say that clearly than over-promise.</p>
+<h2>Why this matters</h2>
+<p>Teams rarely agree on one AI tool. Some developers love Cursor, others live in the terminal with Claude Code or Codex. If your process only works in one tool, it won't survive a team. Write the process once, and let people keep their tools.</p>
+<p>Which AI coding tool does your team use, and is everyone on the same one?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/one-skill-set-seven-ai-coding-tools/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../designing-a-voip-pipeline-for-ai-voice-agents/"><small>Previous</small>Designing a real-time VoIP pipeline for an AI voice agent</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
