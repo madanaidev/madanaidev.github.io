@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retries that don&#x27;t create duplicates: journaling an agent&#x27;s external writes | Madan Kumawat</title>
+<meta name="description" content="When an agent creates a Jira issue and the response is lost, a naive retry makes a duplicate. The write journal pattern I use to make agent actions safe to retry.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/journaling-external-writes-for-ai-agents/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/journaling-external-writes-for-ai-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Retries that don&#x27;t create duplicates: journaling an agent&#x27;s external writes | Madan Kumawat">
+<meta property="og:description" content="When an agent creates a Jira issue and the response is lost, a naive retry makes a duplicate. The write journal pattern I use to make agent actions safe to retry.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/journaling-external-writes-for-ai-agents.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Retries that don't create duplicates: journaling an agent's external writes", "description": "When an agent creates a Jira issue and the response is lost, a naive retry makes a duplicate. The write journal pattern I use to make agent actions safe to retry.", "image": "https://madanaidev.github.io/blog/img/journaling-external-writes-for-ai-agents.jpg", "datePublished": "2026-12-23", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/journaling-external-writes-for-ai-agents/", "keywords": "AI Agents, Reliability, Backend"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 16 · <time datetime="2026-12-23">23 December 2026</time> · 2 min read</p>
+  <h1>Retries that don&#x27;t create duplicates: journaling an agent&#x27;s external writes</h1>
+  <p class="tags"><span>AI Agents</span><span>Reliability</span><span>Backend</span></p>
+  <img class="poster" src="../img/journaling-external-writes-for-ai-agents.jpg" width="1080" height="1350" alt="Poster: Retries that don&#x27;t create duplicates: journaling an agent&#x27;s external writes">
+  <div class="prose">
+<p>Here's a bug that every agent builder hits sooner or later.</p>
+<p>The agent asks Jira to create an issue. Jira creates it. Then the network drops before the response arrives. The agent thinks it failed, retries, and now you have two identical stories. Do that across 20 stories and your board is a mess.</p>
+<p>The same applies to pull requests, comments and payments. In my open-source Mobile ADLC plugin, every external write goes through a journal.</p>
+<h2>The pattern</h2>
+<ol><li>Give every write a stable marker. It's built from what you're creating, such as the story ID, not from a random value or the time.</li><li>Record the intent before writing. The journal says "about to create the issue for story 12".</li><li>Attach the marker to the thing you create, for example as a Jira label or hidden text in a PR body.</li><li>Record the result. Once you get the key back, the journal marks it done.</li><li>Reconcile uncertain writes. If the journal shows a write started but never finished, search for the marker first. If it exists, adopt it. Only create it again if it truly isn't there.</li></ol>
+<p>The key rule: an uncertain write is reconciled, never blindly retried.</p>
+<h2>Why it matters even more for agents</h2>
+<p>Agents retry a lot. They lose context, get restarted and re-run steps. Without a journal, each restart is a chance to duplicate work in a shared system that other people see.</p>
+<p>The plugin keeps this journal in a transactional SQLite store alongside the rest of the workflow state, so a crash halfway through a step can't leave it half-written.</p>
+<h2>Where else I use this idea</h2>
+<ul><li>Payment requests with idempotency keys, so a double tap never charges twice.</li><li>Offline-first mobile sync, where a queued change might be sent more than once.</li><li>Push notification jobs that must not notify a user twice.</li></ul>
+<p>It's an old distributed-systems idea. AI agents just make it impossible to ignore.</p>
+<p>Have you ever been bitten by a duplicate created by a retry?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/journaling-external-writes-for-ai-agents/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../one-skill-set-seven-ai-coding-tools/"><small>Previous</small>One set of skills, seven AI coding tools: how my plugin avoids vendor lock-in</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
