@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector search in MongoDB: giving AI agents a memory that understands meaning | Madan Kumawat</title>
+<meta name="description" content="How vector search works, how to store embeddings next to your data in MongoDB Atlas, and why filtering and hybrid search matter more than the embedding model.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/vector-search-with-mongodb-for-ai-agents/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/vector-search-with-mongodb-for-ai-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vector search in MongoDB: giving AI agents a memory that understands meaning | Madan Kumawat">
+<meta property="og:description" content="How vector search works, how to store embeddings next to your data in MongoDB Atlas, and why filtering and hybrid search matter more than the embedding model.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/vector-search-with-mongodb-for-ai-agents.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Vector search in MongoDB: giving AI agents a memory that understands meaning", "description": "How vector search works, how to store embeddings next to your data in MongoDB Atlas, and why filtering and hybrid search matter more than the embedding model.", "image": "https://madanaidev.github.io/blog/img/vector-search-with-mongodb-for-ai-agents.jpg", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/vector-search-with-mongodb-for-ai-agents/", "keywords": "AI Agents, Vector Search, MongoDB"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 17 · <time datetime="2026-12-24">24 December 2026</time> · 1 min read</p>
+  <h1>Vector search in MongoDB: giving AI agents a memory that understands meaning</h1>
+  <p class="tags"><span>AI Agents</span><span>Vector Search</span><span>MongoDB</span></p>
+  <img class="poster" src="../img/vector-search-with-mongodb-for-ai-agents.jpg" width="1080" height="1350" alt="Poster: Vector search in MongoDB: giving AI agents a memory that understands meaning">
+  <div class="prose">
+<p>Keyword search finds the word "refund". Vector search also finds "money back", "chargeback" and "return the payment".</p>
+<p>That difference is why vector search sits at the heart of most AI agent memory and RAG systems.</p>
+<h2>How it works, briefly</h2>
+<ol><li>An embedding model turns a piece of text into a list of numbers, a vector, that captures its meaning.</li><li>Texts with similar meaning get vectors that are close together.</li><li>At query time, you embed the question and ask the database for the nearest vectors.</li></ol>
+<h2>Why I like keeping vectors in MongoDB</h2>
+<p>With MongoDB Atlas Vector Search, the embedding lives in the same document as the text and its metadata. No second database to keep in sync, and one query can combine meaning with normal filters like project, language or date.</p>
+<h2>What actually decides quality</h2>
+<p>It's rarely the embedding model. In my experience it's these:</p>
+<ul><li>Chunking: split documents by meaning, so one chunk answers one question.</li><li>Filters: search only the right project, version or tenant. A perfect match from the wrong client is a data leak.</li><li>numCandidates vs limit: look at more candidates than you return. It improves recall for a small cost.</li><li>Hybrid search: combine vector results with full-text search for exact names, codes and IDs.</li><li>Re-indexing: when the source changes, the embeddings must change too.</li></ul>
+<h2>Databases still matter</h2>
+<p>The same rules from my MongoDB indexing, query optimization and sharding courses apply. Design indexes for your real queries, check your query plans, and plan how the data will be split before it gets big.</p>
+<h2>Where I use it</h2>
+<p>Grounding coding agents in API contracts and project docs, searching knowledge bases, and building "ask the docs" features where users phrase things in their own words.</p>
+<p>If you're building RAG: which has given you more trouble, chunking or retrieval quality?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/vector-search-with-mongodb-for-ai-agents/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../journaling-external-writes-for-ai-agents/"><small>Previous</small>Retries that don&#x27;t create duplicates: journaling an agent&#x27;s external writes</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
