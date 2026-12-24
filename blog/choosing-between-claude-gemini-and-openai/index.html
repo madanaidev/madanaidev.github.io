@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude, Gemini or OpenAI? How I choose a model for each job | Madan Kumawat</title>
+<meta name="description" content="There&#x27;s no single best model. The questions I ask before choosing a model for a feature, and why I design agent systems so the model can be swapped.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/choosing-between-claude-gemini-and-openai/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/choosing-between-claude-gemini-and-openai/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude, Gemini or OpenAI? How I choose a model for each job | Madan Kumawat">
+<meta property="og:description" content="There&#x27;s no single best model. The questions I ask before choosing a model for a feature, and why I design agent systems so the model can be swapped.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/choosing-between-claude-gemini-and-openai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Claude, Gemini or OpenAI? How I choose a model for each job", "description": "There's no single best model. The questions I ask before choosing a model for a feature, and why I design agent systems so the model can be swapped.", "image": "https://madanaidev.github.io/blog/img/choosing-between-claude-gemini-and-openai.jpg", "datePublished": "2026-12-25", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/choosing-between-claude-gemini-and-openai/", "keywords": "AI, LLM, Architecture"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 18 · <time datetime="2026-12-25">25 December 2026</time> · 1 min read</p>
+  <h1>Claude, Gemini or OpenAI? How I choose a model for each job</h1>
+  <p class="tags"><span>AI</span><span>LLM</span><span>Architecture</span></p>
+  <img class="poster" src="../img/choosing-between-claude-gemini-and-openai.jpg" width="1080" height="1350" alt="Poster: Claude, Gemini or OpenAI? How I choose a model for each job">
+  <div class="prose">
+<p>"Which AI model is the best?" is the wrong question.</p>
+<p>I've built with the Claude, Gemini and OpenAI APIs, and with local GGUF models through llama.cpp. The right choice depends on the task, and it changes every few months as models improve.</p>
+<h2>The questions I ask</h2>
+<ol><li>How hard is the reasoning? Multi-step planning, architecture and code generation need the strongest models. Classifying a ticket or extracting fields from a form doesn't.</li><li>How much context does it need? Reasoning over a whole repository or long documents needs a large context window, or good retrieval so it doesn't.</li><li>How fast must it respond? A voice agent needs a quick first word. A nightly report can take its time.</li><li>What does it cost at scale? Measure cost per completed task, including retries, not just the price per token.</li><li>Can the data leave the device? For private data or offline use, a local model may be the only option.</li><li>How does it behave with tools? For agents, reliable tool calling and following structured output schemas matter as much as raw intelligence.</li></ol>
+<h2>Design so the model can change</h2>
+<p>The worst architecture is one where the model is hard-coded everywhere. In the agent systems I build:</p>
+<ul><li>Each agent's role, tools and output schema are defined separately from the model it runs on.</li><li>Outputs are validated against JSON Schemas, so a different model has to meet the same contract.</li><li>An evaluation set with known answers lets me compare models on my real tasks before switching.</li></ul>
+<h2>A practical mix</h2>
+<p>Often the best system uses several models: a strong model for planning and review, a faster one for routine steps, and a local one for private or offline work.</p>
+<h2>My rule</h2>
+<p>Choose with your own evaluation, not with leaderboards. A model that wins a benchmark can still lose on your codebase.</p>
+<p>Which model do you use most at work, and what made you choose it?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/choosing-between-claude-gemini-and-openai/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../vector-search-with-mongodb-for-ai-agents/"><small>Previous</small>Vector search in MongoDB: giving AI agents a memory that understands meaning</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
