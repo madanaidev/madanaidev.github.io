@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwiftUI with MVVM: an architecture that still makes sense at 100 screens | Madan Kumawat</title>
+<meta name="description" content="The SwiftUI and MVVM structure I use in production: thin views, testable view models, protocol-based services and a clear rule for where state lives.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/swiftui-mvvm-architecture-that-scales/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/swiftui-mvvm-architecture-that-scales/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SwiftUI with MVVM: an architecture that still makes sense at 100 screens | Madan Kumawat">
+<meta property="og:description" content="The SwiftUI and MVVM structure I use in production: thin views, testable view models, protocol-based services and a clear rule for where state lives.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/swiftui-mvvm-architecture-that-scales.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SwiftUI with MVVM: an architecture that still makes sense at 100 screens", "description": "The SwiftUI and MVVM structure I use in production: thin views, testable view models, protocol-based services and a clear rule for where state lives.", "image": "https://madanaidev.github.io/blog/img/swiftui-mvvm-architecture-that-scales.jpg", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/swiftui-mvvm-architecture-that-scales/", "keywords": "iOS, SwiftUI, Architecture"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 20 · <time datetime="2026-12-27">27 December 2026</time> · 1 min read</p>
+  <h1>SwiftUI with MVVM: an architecture that still makes sense at 100 screens</h1>
+  <p class="tags"><span>iOS</span><span>SwiftUI</span><span>Architecture</span></p>
+  <img class="poster" src="../img/swiftui-mvvm-architecture-that-scales.jpg" width="1080" height="1350" alt="Poster: SwiftUI with MVVM: an architecture that still makes sense at 100 screens">
+  <div class="prose">
+<p>SwiftUI makes the first screen easy. The fiftieth screen is where architecture decides whether a team moves fast or drowns.</p>
+<p>Here's the structure I use for production SwiftUI apps.</p>
+<h2>1. Views stay thin</h2>
+<p>A view describes the screen for a given state and forwards user actions. No networking, no business rules, no date formatting buried in the body.</p>
+<h2>2. One view model per screen</h2>
+<p>The view model owns the screen's state and its actions. With the Observation framework, it's an <code>@Observable</code> class marked <code>@MainActor</code>, so UI state is always updated on the main thread and Swift 6 checks that for you.</p>
+<h2>3. Model loading states explicitly</h2>
+<p>Instead of three booleans like isLoading, hasError and isEmpty that can contradict each other, use one enum: idle, loading, loaded with data, or failed with a message. The view switches on it, and impossible states can't happen.</p>
+<h2>4. Services behind protocols</h2>
+<p>The view model talks to an <code>OrdersService</code> protocol, not to a concrete API client. In production it gets the real client; in tests and previews it gets a fake. That one decision makes every screen testable without a network.</p>
+<h2>5. Navigation is state too</h2>
+<p>Keep navigation in a small router or coordinator object with a path, rather than scattering NavigationLinks with hard-coded destinations. Deep links and push notifications then become "set this path".</p>
+<h2>6. Feature folders, not type folders</h2>
+<p>Group by feature, with a feature's view, view model and tests together, instead of one giant Views folder and one giant ViewModels folder.</p>
+<h2>What this gives you</h2>
+<ul><li>View models you can unit test in milliseconds.</li><li>SwiftUI previews that work offline with fake services.</li><li>New developers who know where every piece of code belongs.</li></ul>
+<p>Architecture isn't about patterns for their own sake. It's about making the next change cheap.</p>
+<p>How do you structure state in your SwiftUI apps?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/swiftui-mvvm-architecture-that-scales/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../ten-years-of-ios-objective-c-to-swiftui/"><small>Previous</small>Ten years of iOS: from Objective-C to Swift 6 and SwiftUI</a><a class="nx" href="../swift-6-concurrency-in-practice/"><small>Next</small>Swift 6 concurrency in practice: async/await, actors and data-race safety</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>

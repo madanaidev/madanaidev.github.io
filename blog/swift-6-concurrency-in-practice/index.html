@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift 6 concurrency in practice: async/await, actors and data-race safety | Madan Kumawat</title>
+<meta name="description" content="Swift 6 turns many threading bugs into compiler errors. What async/await, actors, Sendable and @MainActor actually protect you from, and how I migrate existing apps.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/swift-6-concurrency-in-practice/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/swift-6-concurrency-in-practice/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Swift 6 concurrency in practice: async/await, actors and data-race safety | Madan Kumawat">
+<meta property="og:description" content="Swift 6 turns many threading bugs into compiler errors. What async/await, actors, Sendable and @MainActor actually protect you from, and how I migrate existing apps.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/swift-6-concurrency-in-practice.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Swift 6 concurrency in practice: async/await, actors and data-race safety", "description": "Swift 6 turns many threading bugs into compiler errors. What async/await, actors, Sendable and @MainActor actually protect you from, and how I migrate existing apps.", "image": "https://madanaidev.github.io/blog/img/swift-6-concurrency-in-practice.jpg", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/swift-6-concurrency-in-practice/", "keywords": "iOS, Swift, Concurrency"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 21 · <time datetime="2026-12-28">28 December 2026</time> · 2 min read</p>
+  <h1>Swift 6 concurrency in practice: async/await, actors and data-race safety</h1>
+  <p class="tags"><span>iOS</span><span>Swift</span><span>Concurrency</span></p>
+  <img class="poster" src="../img/swift-6-concurrency-in-practice.jpg" width="1080" height="1350" alt="Poster: Swift 6 concurrency in practice: async/await, actors and data-race safety">
+  <div class="prose">
+<p>For years, the hardest iOS bugs I fixed had the same cause: two threads touching the same data at the same time. They crashed rarely, only on some devices, and never while you were watching.</p>
+<p>Swift 6 changes that. With strict concurrency checking, many of those bugs become compile errors.</p>
+<h2>The building blocks</h2>
+<ul><li>async/await: asynchronous code that reads top to bottom, with errors handled by try and catch instead of nested callbacks.</li><li>Actors: a type that protects its own state. Only one task can touch an actor's data at a time, so the cache above can't be corrupted by two downloads finishing together.</li><li>@MainActor: marks code that must run on the main thread, which is all UI work. The compiler then refuses to update the UI from a background thread.</li><li>Sendable: marks types that are safe to pass between threads. Value types like structs usually are; shared mutable classes usually aren't.</li><li>Task and TaskGroup: structured concurrency, so child tasks are cancelled when their parent is.</li></ul>
+<h2>How I migrate an existing app</h2>
+<ol><li>Turn on complete concurrency checking as warnings first, module by module.</li><li>Mark view models and UI code @MainActor. This fixes a surprising number of warnings at once.</li><li>Turn shared mutable services, such as caches and session stores, into actors.</li><li>Prefer structs for data passed between tasks.</li><li>Wrap old callback APIs with continuations, once, at the edge.</li><li>Only then switch the module to Swift 6 language mode.</li></ol>
+<h2>The traps</h2>
+<ul><li>Actor reentrancy: after an await inside an actor, the state may have changed. Re-check it.</li><li>Don't scatter @unchecked Sendable to silence the compiler. Each one is a promise you have to keep yourself.</li><li>Remember cancellation. Long tasks should check Task.isCancelled.</li></ul>
+<p>My open-source SmartiOS26Keyboard package is built for Swift 6.2 with compile-time @MainActor enforcement, so these rules are tested on every build.</p>
+<p>Have you moved a project to Swift 6 yet? What was the hardest part?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/swift-6-concurrency-in-practice/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../swiftui-mvvm-architecture-that-scales/"><small>Previous</small>SwiftUI with MVVM: an architecture that still makes sense at 100 screens</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
