@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard handling in one line: why I built SmartiOS26Keyboard | Madan Kumawat</title>
+<meta name="description" content="Every iOS app fights the keyboard covering text fields. My open-source Swift package fixes it in one line for UIKit and SwiftUI, with zero dependencies and Swift 6.2.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/smartios26keyboard-keyboard-handling-in-one-line/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/smartios26keyboard-keyboard-handling-in-one-line/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keyboard handling in one line: why I built SmartiOS26Keyboard | Madan Kumawat">
+<meta property="og:description" content="Every iOS app fights the keyboard covering text fields. My open-source Swift package fixes it in one line for UIKit and SwiftUI, with zero dependencies and Swift 6.2.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/smartios26keyboard-keyboard-handling-in-one-line.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Keyboard handling in one line: why I built SmartiOS26Keyboard", "description": "Every iOS app fights the keyboard covering text fields. My open-source Swift package fixes it in one line for UIKit and SwiftUI, with zero dependencies and Swift 6.2.", "image": "https://madanaidev.github.io/blog/img/smartios26keyboard-keyboard-handling-in-one-line.jpg", "datePublished": "2026-12-29", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/smartios26keyboard-keyboard-handling-in-one-line/", "keywords": "Open Source, iOS, Swift"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 22 · <time datetime="2026-12-29">29 December 2026</time> · 1 min read</p>
+  <h1>Keyboard handling in one line: why I built SmartiOS26Keyboard</h1>
+  <p class="tags"><span>Open Source</span><span>iOS</span><span>Swift</span></p>
+  <img class="poster" src="../img/smartios26keyboard-keyboard-handling-in-one-line.jpg" width="1080" height="1350" alt="Poster: Keyboard handling in one line: why I built SmartiOS26Keyboard">
+  <div class="prose">
+<p>Every iOS developer has written this bug: the user taps a text field near the bottom of the screen, and the keyboard covers it.</p>
+<p>You fix it on one screen with notifications, frame maths and scroll offsets. Then the next screen needs it too. Then a table view. Then a text view that grows as you type.</p>
+<p>So I built SmartiOS26Keyboard, an open-source Swift package for automatic keyboard management on iOS 26 and later, released under the MIT license.</p>
+<h2>What it does</h2>
+<ul><li>Moves the focused text field or text view above the keyboard, in scroll views and table views too.</li><li>Dismisses the keyboard when you tap outside, if you want it to.</li><li>Adds a toolbar with previous, next and done buttons.</li><li>Handles the return key to move to the next field.</li></ul>
+<h2>Design decisions</h2>
+<ol><li>One line to enable. <code>SmartKeyboardManager.shared.isEnabled = true</code> in UIKit, or one <code>.smartKeyboardEnabled()</code> modifier in SwiftUI.</li><li>Zero dependencies. A single Swift Package Manager target, nothing else pulled into your app.</li><li>Modern only. It targets iOS 26 and Swift 6.2, which let me use strongly typed keyboard notifications and drop years of workarounds for old iOS versions.</li><li>Thread safety by design. Everything is @MainActor, checked at compile time, so it can't be touched from a background thread.</li><li>Modular. Core avoidance, resign-on-tap, toolbar, appearance, return key handling and SwiftUI support are separate parts.</li></ol>
+<p>It's inspired by the classic IQKeyboardManager, which helped a generation of iOS developers, rebuilt for today's Swift.</p>
+<h2>Why I open-source small tools</h2>
+<p>Small, focused libraries get used. They solve one annoying problem well, they're easy to read, and they show other developers how you write code, which says more than any CV line.</p>
+<p>You can find it on GitHub under madanaidev/SmartiOS26Keyboard, with screenshots and a demo video.</p>
+<p>What's the one iOS problem you've solved more times than you'd like to admit?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/smartios26keyboard-keyboard-handling-in-one-line/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../swift-6-concurrency-in-practice/"><small>Previous</small>Swift 6 concurrency in practice: async/await, actors and data-race safety</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
