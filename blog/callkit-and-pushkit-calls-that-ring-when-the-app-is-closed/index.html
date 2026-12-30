@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallKit and PushKit: making VoIP calls ring when your app is closed | Madan Kumawat</title>
+<meta name="description" content="How incoming VoIP calls reach an iPhone that&#x27;s locked with your app killed, the strict rule Apple enforces since iOS 13, and the mistakes that get calls dropped.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CallKit and PushKit: making VoIP calls ring when your app is closed | Madan Kumawat">
+<meta property="og:description" content="How incoming VoIP calls reach an iPhone that&#x27;s locked with your app killed, the strict rule Apple enforces since iOS 13, and the mistakes that get calls dropped.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CallKit and PushKit: making VoIP calls ring when your app is closed", "description": "How incoming VoIP calls reach an iPhone that's locked with your app killed, the strict rule Apple enforces since iOS 13, and the mistakes that get calls dropped.", "image": "https://madanaidev.github.io/blog/img/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed.jpg", "datePublished": "2026-12-31", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed/", "keywords": "iOS, Real-time, VoIP"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 24 · <time datetime="2026-12-31">31 December 2026</time> · 2 min read</p>
+  <h1>CallKit and PushKit: making VoIP calls ring when your app is closed</h1>
+  <p class="tags"><span>iOS</span><span>Real-time</span><span>VoIP</span></p>
+  <img class="poster" src="../img/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed.jpg" width="1080" height="1350" alt="Poster: CallKit and PushKit: making VoIP calls ring when your app is closed">
+  <div class="prose">
+<p>A calling app has one job that matters more than any other: when someone calls, the phone rings. Even if it's locked. Even if your app was closed hours ago.</p>
+<p>I've built audio and video calling on iOS with CallKit and PushKit, using QuickBlox and TokBox (now Vonage). Here's how it works and where it goes wrong.</p>
+<h2>The flow</h2>
+<ol><li>The caller starts a call. Your server knows which user to ring.</li><li>Your server sends a VoIP push through Apple's push service using PushKit. VoIP pushes are high priority and wake your app, even from a killed state.</li><li>Your app must immediately report the incoming call to CallKit.</li><li>iOS shows the native incoming-call screen, the same one as a regular phone call.</li><li>When the user answers, you configure the audio session and connect the media.</li><li>The call appears in the phone's Recents, and Bluetooth and CarPlay work.</li></ol>
+<h2>The rule that breaks apps</h2>
+<p>Since iOS 13, every VoIP push must result in a call reported to CallKit, straight away. If you receive a VoIP push and don't report a call, iOS may kill your app, and if you keep doing it, stop delivering your VoIP pushes altogether.</p>
+<p>So VoIP pushes are only for calls. Use normal pushes for messages, missed-call notices and everything else.</p>
+<h2>Mistakes I've seen, and fixed</h2>
+<ul><li>Doing network work before reporting the call. Report first, then fetch details and update the call.</li><li>Configuring the audio session too early, which causes silent calls. Activate audio when CallKit tells you the call is connected.</li><li>Not handling a call that's cancelled before it's answered, which leaves a phone ringing for a call that's gone.</li><li>Forgetting that the VoIP token is different from the normal push token.</li></ul>
+<h2>Why native integration matters</h2>
+<p>With CallKit, your app's calls behave like phone calls: the lock screen, Do Not Disturb, Bluetooth headsets, and switching between calls. Users trust it because it looks and feels like the phone itself.</p>
+<p>Have you built calling into an app? What was the hardest part to get right?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/callkit-and-pushkit-calls-that-ring-when-the-app-is-closed/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../smartimageview-pinch-to-zoom-ios-and-android/"><small>Previous</small>One feature, two platforms: pinch-to-zoom for SwiftUI, UIKit and Jetpack Compose</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2026 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
