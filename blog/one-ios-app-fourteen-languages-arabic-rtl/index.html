@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One iOS app, 14+ languages, including Arabic right-to-left: what I learned | Madan Kumawat</title>
+<meta name="description" content="Localization is much more than translating strings. Lessons from shipping a marketplace in English, Arabic and 12+ more languages, plus Hindi and Spanish apps.">
+<link rel="canonical" href="https://madanaidev.github.io/blog/one-ios-app-fourteen-languages-arabic-rtl/">
+<meta property="og:url" content="https://madanaidev.github.io/blog/one-ios-app-fourteen-languages-arabic-rtl/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One iOS app, 14+ languages, including Arabic right-to-left: what I learned | Madan Kumawat">
+<meta property="og:description" content="Localization is much more than translating strings. Lessons from shipping a marketplace in English, Arabic and 12+ more languages, plus Hindi and Spanish apps.">
+<meta property="og:image" content="https://madanaidev.github.io/blog/img/one-ios-app-fourteen-languages-arabic-rtl.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Madan Kumawat: Build notes" href="https://madanaidev.github.io/blog/feed.xml">
+<link rel="stylesheet" href="../../blog/blog.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "One iOS app, 14+ languages, including Arabic right-to-left: what I learned", "description": "Localization is much more than translating strings. Lessons from shipping a marketplace in English, Arabic and 12+ more languages, plus Hindi and Spanish apps.", "image": "https://madanaidev.github.io/blog/img/one-ios-app-fourteen-languages-arabic-rtl.jpg", "datePublished": "2027-01-02", "author": {"@type": "Person", "name": "Madan Kumawat", "url": "https://madanaidev.github.io/"}, "mainEntityOfPage": "https://madanaidev.github.io/blog/one-ios-app-fourteen-languages-arabic-rtl/", "keywords": "iOS, Localization, UX"}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="../../"><img src="../../img/madan.jpg" alt="" width="36" height="36"><span>Madan Kumawat</span></a>
+  <nav aria-label="Main"><a href="../../">Portfolio</a><a href="../../blog/">Blog</a><a class="cta" href="../../#contact">Contact</a></nav>
+</header>
+<main class="post">
+<article>
+  <p class="meta"><a href="../">Build notes</a> · Day 26 · <time datetime="2027-01-02">2 January 2027</time> · 2 min read</p>
+  <h1>One iOS app, 14+ languages, including Arabic right-to-left: what I learned</h1>
+  <p class="tags"><span>iOS</span><span>Localization</span><span>UX</span></p>
+  <img class="poster" src="../img/one-ios-app-fourteen-languages-arabic-rtl.jpg" width="1080" height="1350" alt="Poster: One iOS app, 14+ languages, including Arabic right-to-left: what I learned">
+  <div class="prose">
+<p>I've shipped iOS apps in English, Arabic, Spanish and Hindi, and led a marketplace app available in more than 14 languages.</p>
+<p>The translations were the easy part. Here's what actually took the work.</p>
+<h2>1. Right-to-left is a layout, not a translation</h2>
+<p>In Arabic the whole interface mirrors: navigation goes the other way, back arrows point right, and lists align to the right.</p>
+<ul><li>Use leading and trailing constraints, never left and right. Auto Layout and SwiftUI then mirror automatically.</li><li>Mirror directional icons like arrows, but not everything: a play button, a clock or a logo stays as it is.</li><li>Test numbers and English brand names inside Arabic sentences, where directions mix.</li></ul>
+<h2>2. Plurals need rules</h2>
+<p>"1 item, 2 items" works in English. Arabic has six plural forms. Use string catalogs with plural rules instead of if-statements in code.</p>
+<h2>3. Text grows</h2>
+<p>German and Hindi strings are often much longer than English. Buttons need room, labels need to wrap, and fixed widths break. Dynamic Type makes this even more important.</p>
+<h2>4. Never format by hand</h2>
+<p>Dates, times, numbers, currencies and names all differ by locale. Use the system formatters. "12/01" means a different day in different countries.</p>
+<h2>5. Content from the server</h2>
+<p>Product names, categories and notifications also need languages. Agree with the backend early: does the API return the user's language, or all languages?</p>
+<h2>6. Test like a user</h2>
+<ul><li>Run the app in pseudo-languages and real languages, especially the longest and the right-to-left ones.</li><li>Capture screenshots in every locale. Automate it, or nobody will.</li><li>Ask a native speaker. Machine translation gets words right and tone wrong.</li></ul>
+<h2>Why it's worth it</h2>
+<p>A properly localized app doesn't feel translated. It feels like it was made for you. In markets where English isn't the first language, that's the difference between an app people try and one they keep.</p>
+<p>Have you built an app in a right-to-left language? What surprised you most?</p>
+  </div>
+  <div class="share"><a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https://madanaidev.github.io/blog/one-ios-app-fourteen-languages-arabic-rtl/" target="_blank" rel="noopener">Share on LinkedIn</a><a class="btn" href="https://www.linkedin.com/in/madankumawat/" target="_blank" rel="noopener">Follow me on LinkedIn</a></div>
+  <aside class="hire"><h2>Hiring for AI, full-stack or mobile?</h2><p>I’m a senior iOS and full-stack developer and technical lead with 10+ years in production. I’m open to architect, staff engineer, technical lead and hands-on roles.</p><a class="btn fill" href="../../#contact">Get in touch</a></aside>
+</article>
+<nav class="pn"><a href="../real-time-chat-in-mobile-apps-pubnub-quickblox-websockets/"><small>Previous</small>Real-time chat in mobile apps: PubNub, QuickBlox or your own WebSockets?</a></nav>
+</main>
+<footer class="foot"><p>Jaipur, Rajasthan, India. © 2027 Madan Kumawat · <a href="../../blog/feed.xml">RSS</a></p></footer>
+</body>
+</html>
